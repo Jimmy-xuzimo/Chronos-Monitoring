@@ -61,8 +61,8 @@ def list_nodes(cfg):
         d=s.get('data') or {}
         return {'cores':d.get('system',{}).get('cpu_cores'),'memory':d.get('mem',{}).get('total'),'cpu':d.get('cpu',{}).get('total'),'mem':d.get('mem',{}).get('percent'),'disk':max((x.get('percent',0) for x in d.get('disks',[])),default=0),'tx':d.get('net',{}).get('tx',0),'rx':d.get('net',{}).get('rx',0),'uptime':d.get('system',{}).get('uptime',0)}
     local=platform.system()=='Windows'
-    result=[{'id':'server','name':'本地预览 · 此电脑' if local else '云服务器','kind':'windows' if local else 'server','updated':server['updated'],'status':'online' if server['updated'] and time.time()-server['updated']<45 else 'offline',**summary(server)}]
+    result=[{'id':'server','name':'本地预览 · 此电脑' if local else '云服务器 · 192.0.2.10','kind':'windows' if local else 'server','updated':server['updated'],'status':'online' if server['updated'] and time.time()-server['updated']<45 else 'offline',**summary(server)}]
     for a in cfg.get('agents',[]):
         s=cache('node:'+a['id'])
-        result.append({'id':a['id'],'name':a['name'],'kind':'windows','updated':s['updated'],'status':'online' if s['updated'] and time.time()-s['updated']<45 else 'offline',**summary(s)})
-    return result
+        result.append({'id':a['id'],'name':a['name'],'kind':a.get('kind','windows'),'updated':s['updated'],'status':'online' if s['updated'] and time.time()-s['updated']<45 else 'offline',**summary(s)})
+    return sorted(result,key=lambda node: {'server':0,'nas':1,'windows':2}.get(node['kind'],3))

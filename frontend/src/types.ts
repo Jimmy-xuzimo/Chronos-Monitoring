@@ -45,6 +45,7 @@ export type Alert = {
   seen: number;
 };
 export type Entry = {
+  icon_id?: string;
   id: string;
   name: string;
   group: string;

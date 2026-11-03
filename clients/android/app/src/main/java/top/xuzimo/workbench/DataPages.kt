@@ -52,17 +52,18 @@ import java.time.format.DateTimeFormatter
         } }
         item { Text("${day.monthValue} 月 ${day.dayOfMonth} 日 · ${rows.size} 门课", fontWeight = FontWeight.SemiBold) }
         items(rows, key = { it.s("id") + it.s("start") }) { course -> Panel { CourseRow(course, true) } }
-        if (rows.isEmpty()) item { Panel { Empty("这一天没有课程") } }
+        if (rows.isEmpty()) item { Panel { Empty(if(calendar.rows("sources").any{it.s("status")!="ok"})"同步异常，暂不能确认当天安排"else"这一天没有课程") } }
     }
 }
 
 @Composable fun DevicesPage(model: WorkspaceModel,initialTab:String="资源") {
-    var nodeId by remember { mutableStateOf("server") }; var tab by remember(initialTab) { mutableStateOf(initialTab) }; var corePage by remember { mutableIntStateOf(0) }
+    val nodeId=model.selectedNode; var tab by remember(initialTab) { mutableStateOf(initialTab) }; var corePage by remember { mutableIntStateOf(0) }
     val nodes = model.overview.rows("nodes"); val ids = nodes.map { it.s("id") }
-    LaunchedEffect(ids) { if (nodeId !in ids && ids.isNotEmpty()) nodeId = ids.first(); corePage = 0 }
+    LaunchedEffect(ids) { if (nodeId !in ids && ids.isNotEmpty()) model.selectedNode = ids.first(); corePage = 0 }
+    LaunchedEffect(nodeId){if(nodeId!="server"&&tab=="网站")tab="资源"}
     val source = model.stats[nodeId] ?: JSONObject(); val data = source.obj("data"); val history = model.histories[nodeId] ?: JSONObject(); val points = history.rows("points")
     LazyColumn(Modifier.fillMaxSize().testTag("device-list"), contentPadding = PaddingValues(20.dp), verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        item { Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { nodes.forEach { node -> FilterChip(node.s("id") == nodeId, { nodeId = node.s("id"); corePage = 0 }, label = { Text(node.s("name")) }, leadingIcon = { Icon(if (node.s("kind") == "windows") Icons.Outlined.Laptop else Icons.Outlined.Dns, null, Modifier.size(17.dp)) }) } }; Chips(listOf("资源", "网站", "存储", "网卡", "进程"), tab, { tab = it }); SourceNote(source) }
+        item { Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) { nodes.forEach { node -> FilterChip(node.s("id") == nodeId, { model.selectedNode = node.s("id"); corePage = 0 }, label = { Text(node.s("name")) }, leadingIcon = { Icon(nodeIcon(node), null, Modifier.size(17.dp)) }) } }; Chips(if(nodeId=="server")listOf("资源", "网站", "存储", "网卡", "进程")else listOf("资源", "存储", "网卡", "进程"), tab, { tab = it }); SourceNote(source) }
         if (tab == "网站") {
             item { Caption("服务器探测 · 每 600 秒 · 证书每日检查") }
             val services = model.overview.obj("services").rows("items")
@@ -100,7 +101,7 @@ import java.time.format.DateTimeFormatter
 }
 @Composable fun Metric(title: String, value: String, subtitle: String, icon: androidx.compose.ui.graphics.vector.ImageVector, modifier: Modifier) { Panel(modifier) { Row { Caption(title, Modifier.weight(1f)); Icon(icon, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.primary) }; Text(value, fontSize = 29.sp, fontWeight = FontWeight.Bold); Caption(subtitle) } }
 @Composable fun Detail(label: String, value: String) { Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) { Caption(label, Modifier.width(86.dp)); Text(value.ifBlank { "—" }, Modifier.weight(1f), fontSize = 13.sp) } }
-@Composable fun Legend(title: String, color: Color) { val tone=if(color==Blue)LocalGlass.current.accent else if(color==Cyan)LocalGlass.current.glow else color;Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.size(6.dp).background(tone, Rounded)); Caption(" $title") } }
+@Composable fun Legend(title: String, color: Color) { val tone=if(color==Blue)LocalGlass.current.accent else if(color==Cyan)chartSecondary(LocalGlass.current) else color;Row(verticalAlignment = Alignment.CenterVertically) { Box(Modifier.size(6.dp).background(tone, Rounded)); Caption(" $title") } }
 @Composable fun ChartTimes(points: List<JSONObject>) { Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) { Caption(points.firstOrNull()?.let { friendlyTime(it.optDouble("ts")) } ?: "等待历史"); Caption(points.lastOrNull()?.let { friendlyTime(it.optDouble("ts")) } ?: "") } }
 
 @Composable fun ProjectsPage(model: WorkspaceModel) {

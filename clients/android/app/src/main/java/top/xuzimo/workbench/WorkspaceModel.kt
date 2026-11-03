@@ -40,9 +40,12 @@ class WorkspaceModel : ViewModel() {
     var news by mutableStateOf(JSONObject()); private set
     var newsDay by mutableStateOf(""); private set
     var newsBusy by mutableStateOf(false); private set
+    var selectedNode by mutableStateOf("server")
     var range by mutableStateOf("24h"); private set
     var theme by mutableStateOf("自动")
-    var style by mutableStateOf("ocean"); private set
+    var effects by mutableStateOf("标准");private set
+    private var visualPrefs:android.content.SharedPreferences?=null
+    var style by mutableStateOf("macaron"); private set
     var weatherLocations by mutableStateOf<List<JSONObject>>(emptyList());private set
     var weatherSearching by mutableStateOf(false);private set
     private var weatherSearchGeneration=0
@@ -57,7 +60,7 @@ class WorkspaceModel : ViewModel() {
     private val refreshLock = Mutex()
     private val writeLock = Mutex()
 
-    fun attach(context:android.content.Context){if(vault!=null)return;vault=LoginVault(context.applicationContext);restoreLogin()}
+    fun attach(context:android.content.Context){if(vault!=null)return;vault=LoginVault(context.applicationContext);visualPrefs=context.getSharedPreferences("workspace-visual-v2",android.content.Context.MODE_PRIVATE);visualPrefs?.let{style=it.getString("style","macaron")?:"macaron";theme=it.getString("theme","自动")?:"自动";effects=it.getString("effects","标准")?:"标准"};restoreLogin()}
     fun restoreLogin(){
         if(authJob?.isActive==true)return
         booting=true;error=""
@@ -82,7 +85,7 @@ class WorkspaceModel : ViewModel() {
     private suspend fun acceptLogin(connection:WorkspaceApi,saved:JSONObject){
         api?.forget();api=connection;savedLogin=saved;loginAddress=connection.origin;loginUser=saved.s("username");generation++;signedIn=true
         persistLogin();refresh()
-        if(signedIn){config=connection.call("/api/config");val appearance=config.obj("android_appearance");style=appearance.s("style","ocean");theme=when(appearance.s("theme")){"light"->"浅色";"dark"->"深色";else->"自动"}}
+        if(signedIn){config=connection.call("/api/config")}
     }
 
     fun login(address: String, username: String, password: String) {
@@ -126,7 +129,7 @@ class WorkspaceModel : ViewModel() {
                 try {
                     val data = connection.call("/api/stats?node=" + URLEncoder.encode(node.s("id"), "UTF-8"))
                     if (ticket == generation) stats[node.s("id")] = JSONObject().put("data", data).put("updated", data.obj("source").opt("updated")).put("status", data.obj("source").s("status"))
-                } catch (e: ApiFailure) { if (e.code == 401) throw e; if (ticket == generation) stats[node.s("id")] = JSONObject().put("status", "pending") }
+                } catch (e: ApiFailure) { if (e.code == 401) throw e; if (ticket == generation) stats[node.s("id")] = JSONObject(stats[node.s("id")]?.toString()?:"{}").put("status", "stale").put("error","设备同步异常，保留上次读数") }
             }
             if (System.currentTimeMillis() - historyUpdated > 60_000) {
                 val selectedRange = range
@@ -164,11 +167,12 @@ class WorkspaceModel : ViewModel() {
         config = requireNotNull(api).call("/api/config", "PUT", patch)
         message = "已保存到服务器"; done(); refresh()
     }
-    fun updateAppearance(nextStyle:String,nextTheme:String) = action {
+    fun updateAppearance(nextStyle:String,nextTheme:String) {
+        if(nextStyle !in skinIds || nextTheme !in listOf("自动","浅色","深色"))return
         style=nextStyle;theme=nextTheme
-        val patch=JSONObject().put("android_appearance",JSONObject().put("style",nextStyle).put("theme",when(nextTheme){"深色"->"dark";"浅色"->"light";else->"device"}))
-        config=requireNotNull(api).call("/api/config","PUT",patch)
+        visualPrefs?.edit()?.putString("style",style)?.putString("theme",theme)?.apply()
     }
+    fun updateEffects(value:String){if(value !in listOf("标准","增强","省电"))return;effects=value;visualPrefs?.edit()?.putString("effects",value)?.apply()}
     fun editList(key: String, done: () -> Unit = {}, transform: (List<JSONObject>) -> List<JSONObject>) = action {
         val fresh = requireNotNull(api).call("/api/config")
         config = requireNotNull(api).call("/api/config", "PUT", JSONObject().put(key, jsonList(transform(fresh.rows(key)))))

@@ -6,3 +6,8 @@
 *.conf text eol=lf
 *.sh text eol=lf
 *.svg text eol=lf
+
+*.woff2 binary
+*.ttf binary
+*.png binary
+*.jar binary

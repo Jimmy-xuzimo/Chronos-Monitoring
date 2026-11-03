@@ -43,3 +43,12 @@ coverage/
 # Fictional source examples, never runtime state
 !examples/news/data/
 !examples/news/data/*.json
+
+# Generated public demo, rebuilt by Pages CI from the frontend source
+website/demo/index.html
+website/demo/assets/
+website/demo/fonts/
+website/demo/icons/
+website/demo/workspace-mark.svg
+
+android-fixture*/

@@ -1,15 +1,17 @@
-# CHRONOS 项目介绍页
+# Pages 介绍页与虚构演示
 
-纯静态 HTML / CSS / JavaScript，无构建依赖，不连接监控 API。所有课程、设备读数、网站、仓库和新闻均为虚构演示。
+- `index.html`、`style.css`、`app.js`：新版项目介绍，深浅模式与十种背景配色。
+- `assets/workspace-*.png`：从新版网页与虚构数据生成的截图，没有真实课程、服务器或用户配置。
+- `demo/demo-data.js`：浏览器内示例接口适配器，接管演示里的 `/api/` 请求。状态只在页面内存中；刷新恢复示例，不连接真实后端。
+- `scripts/build_demo.py`：把 `frontend/dist` 的同版页面、资源和字体打包到演示目录，生成文件不提交 Git。
 
-- `index.html`：介绍、交互演示、架构与部署入口。
-- `style.css`：深浅模式、四种演示配色、响应式与减少动态效果。
-- `app.js`：静态演示模块、主题、键盘标签切换和命令复制。
-- `assets/`：本项目绘制的 SVG 标识及 README 横幅。
+```bash
+pnpm --dir frontend install --frozen-lockfile
+pnpm --dir frontend build
+python scripts/build_demo.py
+python -m http.server 5081 --bind 127.0.0.1 --directory website
+```
 
-本地预览：`python -m http.server 5081 --bind 127.0.0.1 --directory website`。
+打开 `http://127.0.0.1:5081/` 或 `/demo/`。介绍页的颜色选择只改变介绍页背景；“用此配色体验”会将所选主题带入完整演示。截图展示彩色主题的深 / 浅版本。
 
-推送 `main` 后，`.github/workflows/pages.yml` 将这个目录发布到现有 GitHub Pages：
-https://jimmy-xuzimo.github.io/Chronos-Monitoring/
-
-这不是登录面板的部署目录，不能通过本页查看任何真实服务器。运行实际工作台请遵循仓库根目录 README。
+`.github/workflows/pages.yml` 构建、打包并发布到既有 GitHub Pages。演示适配器只用于此公开静态站点，不能复制到个人生产面板。生产面板继续使用真实 Flask 登录与鉴权。

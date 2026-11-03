@@ -6,10 +6,12 @@ export async function api<T = any>(
   path: string,
   method = "GET",
   body?: unknown,
+  signal?: AbortSignal,
 ): Promise<T> {
   const response = await fetch("/api" + path, {
     method,
     credentials: "same-origin",
+    signal,
     headers: {
       "Content-Type": "application/json",
       ...(method !== "GET" ? { "X-CSRF-Token": csrf } : {}),

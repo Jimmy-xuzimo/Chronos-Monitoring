@@ -63,13 +63,16 @@ val Rounded:RoundedCornerShape @Composable get()=RoundedCornerShape(if(LocalGlas
 @Composable fun Workbench(model: WorkspaceModel) {
     val reveal = remember { ThemeReveal() }
     val dark = when (model.theme) { "深色" -> true; "浅色" -> false; else -> isSystemInDarkTheme() }
-    val visual=skin(model.style,dark)
+    val target=skin(model.style,dark)
+    val accent by animateColorAsState(target.accent,tween(320,easing=Ease),label="theme-accent")
+    val base by animateColorAsState(target.base,tween(320,easing=Ease),label="theme-base")
+    val visual=target.copy(accent=accent,base=base)
     val appContext=LocalContext.current.applicationContext
     LaunchedEffect(model){model.attach(appContext)}
     val colors=glassColors(visual)
     val atmosphere=LocalAtmosphere.current
     SideEffect{atmosphere?.palette(visual)}
-    CompositionLocalProvider(LocalThemeReveal provides reveal,LocalGlass provides visual) { MaterialTheme(colorScheme = colors, typography = Typography(), shapes = if(visual.id=="industrial")Shapes(androidx.compose.foundation.shape.RoundedCornerShape(2.dp),androidx.compose.foundation.shape.RoundedCornerShape(3.dp),androidx.compose.foundation.shape.RoundedCornerShape(4.dp),androidx.compose.foundation.shape.RoundedCornerShape(4.dp),androidx.compose.foundation.shape.RoundedCornerShape(6.dp))else Shapes(medium = RoundedCornerShape(18.dp), large = Rounded)) {
+    CompositionLocalProvider(LocalThemeReveal provides reveal,LocalGlass provides visual,LocalGlassEffects provides model.effects) { MaterialTheme(colorScheme = colors, typography = workspaceTypography(), shapes = if(visual.id=="industrial")Shapes(androidx.compose.foundation.shape.RoundedCornerShape(2.dp),androidx.compose.foundation.shape.RoundedCornerShape(3.dp),androidx.compose.foundation.shape.RoundedCornerShape(4.dp),androidx.compose.foundation.shape.RoundedCornerShape(4.dp),androidx.compose.foundation.shape.RoundedCornerShape(6.dp))else Shapes(medium = RoundedCornerShape(18.dp), large = Rounded)) {
         val activity = androidx.activity.compose.LocalActivity.current
         SideEffect { activity?.window?.let { window -> androidx.core.view.WindowCompat.getInsetsController(window, window.decorView).apply { isAppearanceLightStatusBars = !dark; isAppearanceLightNavigationBars = !dark } } }
         Surface(Modifier.fillMaxSize(), color = Color.Transparent,contentColor=visual.ink) {
@@ -90,13 +93,13 @@ val Rounded:RoundedCornerShape @Composable get()=RoundedCornerShape(if(LocalGlas
     val live = node.s("status") == "online"; val metrics = source?.obj("data") ?: JSONObject()
     val cpu = metrics.obj("cpu"); val memory = metrics.obj("mem")
     GlassCard(modifier,inset=if(compact)9.dp else 12.dp,spacing=if(compact)2.dp else 6.dp) {
-        Row(verticalAlignment = Alignment.CenterVertically) { Icon(if (node.s("kind") == "windows") Icons.Outlined.Laptop else Icons.Outlined.Dns, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text(if (node.s("kind") == "windows") "本地电脑" else "云服务器", fontSize = 13.sp,lineHeight=16.sp, fontWeight = FontWeight.Bold); Spacer(Modifier.weight(1f)); Box(Modifier.size(6.dp).background(if (live) Green else Orange, Rounded)) }
+        Row(verticalAlignment = Alignment.CenterVertically) { Icon(nodeIcon(node), null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp)); Spacer(Modifier.width(6.dp)); Text(nodeTitle(node), fontSize = 13.sp,lineHeight=16.sp, fontWeight = FontWeight.Bold); Spacer(Modifier.weight(1f)); Box(Modifier.size(6.dp).background(if (live) Green else Orange, Rounded)) }
         BoxWithConstraints(Modifier.fillMaxWidth().padding(top=8.dp)) { val stacked=maxWidth<150.dp || androidx.compose.ui.platform.LocalDensity.current.fontScale>1.2f
             if(stacked) Column { Row(verticalAlignment=Alignment.CenterVertically){Caption("CPU",Modifier.weight(1f));Text(percent(cpu,"total"),fontSize=18.sp,lineHeight=21.sp,fontWeight=FontWeight.Bold)};Row(verticalAlignment=Alignment.CenterVertically){Caption("内存",Modifier.weight(1f));Text(percent(memory,"percent"),fontSize=18.sp,lineHeight=21.sp,fontWeight=FontWeight.Bold)} }
             else Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween){Column{Caption("CPU");Text(percent(cpu,"total"),fontSize=21.sp,fontWeight=FontWeight.Bold)};Column{Caption("内存");Text(percent(memory,"percent"),fontSize=21.sp,fontWeight=FontWeight.Bold)}}
         }
-        Box(Modifier.fillMaxWidth().height(if(compact)24.dp else 36.dp).padding(top = 2.dp)) { Trend(history?.rows("points") ?: emptyList(), "cpu", Blue, Modifier.fillMaxSize(), fixed = true); Trend(history?.rows("points") ?: emptyList(), "mem", Cyan, Modifier.fillMaxSize(), fixed = true) }
-        if(!compact)Caption(if (live) "${node.optInt("cores")} 核 · ${bytes(node.optDouble("memory", 0.0))}" else "设备离线 · 保留最后读数")
+        Box(Modifier.fillMaxWidth().height(if(compact)34.dp else 44.dp).padding(top = 2.dp)) { Trend(history?.rows("points") ?: emptyList(), "cpu", Blue, Modifier.fillMaxSize(), fixed = true); Trend(history?.rows("points") ?: emptyList(), "mem", Cyan, Modifier.fillMaxSize(), fixed = true) }
+        Caption(if (live) "${node.optInt("cores")} 核 · ${bytes(node.optDouble("memory", 0.0))}" else "设备离线 · 保留最后读数")
         Text("磁盘 ${percent(node,"disk")} · ↓${bytes(metrics.obj("net").optDouble("rx",0.0))}/s",fontSize=9.sp,lineHeight=12.sp,maxLines=1,color=LocalGlass.current.muted)
     }
 }
@@ -117,7 +120,7 @@ fun openUrl(context: android.content.Context, url: String) { try { val uri = url
 fun stateName(value: String) = when (value) { "merged" -> "已合并"; "open" -> "进行中"; "closed" -> "已关闭"; "success", "up" -> "正常"; "failure", "down" -> "异常"; "pending", "checking" -> "待确认"; "approved" -> "已批准"; "changes_requested" -> "需修改"; "none" -> "无检查"; "unavailable" -> "不可读取"; else -> "未知" }
 
 @Composable fun Trend(points: List<JSONObject>, key: String, color: Color, modifier: Modifier, fixed: Boolean = false) {
-    val tone=if(color==Blue)LocalGlass.current.accent else if(color==Cyan)LocalGlass.current.glow else color
+    val tone=if(color==Blue)LocalGlass.current.accent else if(color==Cyan)chartSecondary(LocalGlass.current) else color
     val gridColor = MaterialTheme.colorScheme.outline.copy(alpha = .15f)
     val values = remember(points, key) { points.mapNotNull { if (it.isNull(key) || !it.has(key)) null else it.optDouble(key).takeIf { n -> n.isFinite() && n >= 0 } } }
     val progress by animateFloatAsState(if (values.isEmpty()) 0f else 1f, tween(650, easing = Ease), label = "chart")

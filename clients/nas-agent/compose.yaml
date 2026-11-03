@@ -1,0 +1,18 @@
+services:
+  nas-agent:
+    image: python:3.12-alpine
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      PYTHONDONTWRITEBYTECODE: "1"
+      PANEL_SERVER: ${PANEL_SERVER:?Set your own HTTPS panel origin}
+      PANEL_AGENT_TOKEN: ${PANEL_AGENT_TOKEN:?Register a NAS node first}
+      PANEL_NAS_VOLUMES: /vol1
+    command: [python, -u, /app/nas_agent.py]
+    volumes:
+      - ../../backend/nas_agent.py:/app/nas_agent.py:ro
+      - /proc:/host/proc:ro
+      - /etc/hostname:/host/hostname:ro
+      - ${NAS_VOLUME:-/vol1}:/host/vol1:ro

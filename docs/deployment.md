@@ -167,3 +167,15 @@ curl -I https://panel.example.com/
 ```
 
 日志发给别人前应删除主机名、域名、私有地址、订阅路径、Cookie、Token 和课程信息。API 的来源错误与采集更新时间有助于判断是来源失败还是采集器未运行。
+
+## v4 网页更新与 NAS
+
+当前 `frontend/index.html` 是唯一构建入口，`pnpm build` 不再生成旧版登录、设置或 classic HTML。Vite 使用相对资源路径；部署时复制完整 `frontend/dist/`，并保留文件层级。
+
+v3 用户可沿用现有 API、采集器与 `PANEL_DATA`。先备份配置、SQLite 和静态目录，部署到独立位置验证，再切换 Nginx；不要把公开默认空配置覆盖到已有运行配置。前端更新不会自动迁移或删除历史数据。
+
+NAS / Linux 节点见 [clients/nas-agent](../clients/nas-agent/README.md)。注册时使用 `kind=nas`，可通过 [scripts/register_node.py](../scripts/register_node.py) 交互生成私人环境文件。不要将 NAS 显示为 Windows 或云服务器，也不要为采样接入 Docker Socket。
+
+Windows 推荐使用 [安装版采集器](../clients/windows-agent/README.md)，它包含配置界面、托盘和登录自启动；上文 Python 手工任务方式为可选替代方案。
+
+Android 2.0 连接原有 HTTPS 服务端。业务设置多端共用，十套界面外观是本机偏好，不需要扩大服务端旧 `android_appearance` 五枚举配置。

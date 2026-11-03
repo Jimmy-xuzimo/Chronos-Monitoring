@@ -59,7 +59,7 @@ def public(cfg):
     for key in ['password','secret_key','github_token']:
         result.pop(key,None)
     result['github_token_set'] = bool(cfg.get('github_token'))
-    result['agents']=[{k:a[k] for k in ['id','name','created'] if k in a} for a in cfg.get('agents',[])]
+    result['agents']=[{k:a[k] for k in ['id','name','created','kind'] if k in a} for a in cfg.get('agents',[])]
     for cal in result['calendars']:
         cal['configured'] = bool(cal.pop('url',None))
         cal['host'] = urlsplit(next((x['url'] for x in cfg['calendars'] if x['id']==cal['id']), '')).hostname

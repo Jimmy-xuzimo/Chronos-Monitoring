@@ -1,220 +1,139 @@
 # CHRONOS · 我的工作台
 
-把今日课程、设备状态、服务异常、开源项目和资讯放进同一个自托管工作台。
+一个把课程、云服务器、NAS、电脑、常用入口和项目动态放在一起的自托管个人工作空间。
 
-[项目介绍](https://jimmy-xuzimo.github.io/Chronos-Monitoring/) · [部署指南](docs/deployment.md) · [数据源格式](docs/data-sources.md) · [安全与脱敏](docs/security.md) · [问题反馈](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/issues)
+[项目介绍](https://jimmy-xuzimo.github.io/Chronos-Monitoring/) · [交互演示](https://jimmy-xuzimo.github.io/Chronos-Monitoring/demo/) · [下载安装包](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.0.0) · [部署指南](docs/deployment.md) · [安全与脱敏](docs/security.md)
 
-![CHRONOS 工作台](website/assets/banner.svg)
+![CHRONOS 新版工作台，全部为虚构演示数据](website/assets/workspace-light.png)
 
-**当前版本：v3 架构。** React / TypeScript / Vite 前端，Flask API，独立后台采集器，SQLite 持久化。这个仓库提供通用源码与虚构示例，不包含作者线上数据、课表、入口地址、数据库或凭证。介绍页中的界面为演示数据，不连接真实设备。
+**v4.0.0：新版网页、三类设备和 Android 2.0。** 完整重建信息布局和视觉系统，沿用 React / TypeScript / Vite、Flask、SQLite 与独立后台采集器。公开源码从空配置开始；演示站不连接真实服务器，截图、课程、读数与资讯全部虚构。
 
-> A self-hosted personal workspace for calendars, server and Windows metrics, service health, GitHub activity, news archives, and bookmarks. Public sources start empty; configure your own after signing in.
+> A self-hosted personal workspace for ICS calendars, cloud/NAS/desktop metrics, service certificates, GitHub activity, daily news, and bookmarks. Configure your own data after signing in.
 
-## 能做什么
+## 这次更新
+
+- **统一的新界面**：十套深浅主题、马卡龙渐变、悬浮玻璃模块、清晰文字与非线性动效；工业废土使用独立的锈橙、石墨和小圆角。
+- **更有效率的首页**：当前或下一门课、三台设备、紧凑入口、证书和动态分出主次。桌面首页十二个入口规整展示；普通页面自然滚动。
+- **日、周、月课表**：默认周视图，支持跨周、跨月、月历选日和课程详情；日历同步失败保留旧内容。
+- **云服务器 / NAS / 电脑**：独立设备身份、采样与历史。网站探测与证书统一放在云服务器下。
+- **Android 2.0**：原生 Kotlin / Compose、QmDeve 液态玻璃、十套主题、矢量入口、三设备、四栏滑动导航与加密登录恢复。
+- **可实际操作的 Pages 演示**：由同一份前端构建，接口由页面内的虚构数据适配器接管；变更只保留在该页面内存中。
+
+## 功能与边界
 
 | 模块 | 当前实现 |
 | --- | --- |
-| 总览 | 中国标准时间秒级时钟、六时段问候、今日课程；无课时展示下一门课的时间与地点；双设备状态及最近 24 小时 CPU / 内存曲线 |
-| 课表 | ICS 只读订阅、日 / 周 / 月视图、教师 / 地点 / 节次 / 原始备注；支持重复事件、单次调整、取消及时区解析 |
-| 设备 | 云服务器与 Windows 采集节点；每核 CPU、内存、Swap、磁盘容量与读写、网卡、连接数、进程、运行时长 |
-| 服务 | HTTP 状态、响应时间、证书剩余天数、故障恢复记录；预期状态码可配置，支持正常登录跳转 |
-| 项目 | 公开 GitHub 仓库、参与的公开 PR、合并状态、部分 PR 的 CI / 审阅、最近版本；支持搜索与置顶 |
-| 资讯 | 对接自有 JSON 资讯站，按日期与分类归档；每日 07:30 同步，支持手动请求同步 |
-| 入口 | 分组、搜索、收藏、拖动排序、改名、关联服务状态；局域网入口可以跳转 |
-| 提醒与清理 | 站内异常中心、恢复记录；可设置保留天数，每周清理到期数据 |
+| 日常总览 | 中国时区秒级时钟、天气、当前 / 下一门课、设备简报、常用入口、网站证书、项目和资讯摘要 |
+| 课表 | ICS 只读订阅；每日、周课表、月历；教师、教室、节次、备注；解析重复事件、单次修改、取消和时区 |
+| 设备 | 云服务器、Windows / Linux / NAS 节点；CPU、内存、Swap、磁盘、读写、网络、连接、进程、运行时间 |
+| 历史 | 最近 1h / 24h / 7d / 30d 的服务端历史；首页使用 24h 简报，关闭浏览器后仍继续采集 |
+| 网站与证书 | HTTP 状态、延迟、预期状态码、证书剩余天数与故障历史；来自本服务器探测，每 600 秒一次 |
+| GitHub | 公开仓库、参与的公开 PR、合并状态、可读取的检查 / 审阅和最近版本；搜索与置顶 |
+| AI 资讯 | 自有 JSON 资讯站，按日期和分类浏览；每天 07:30 读取，可手动请求同步；不是自动生成新闻的模型服务 |
+| 入口 | 原创 SVG 图案、分类、搜索、收藏、改名、拖动与按钮排序；局域网入口只跳转，不由后端抓取 |
+| 设置与提醒 | 服务端维护数据源、天气地点、入口、学期、账户和保留期限；站内提醒，每周清理到期记录 |
 
-### 界面与交互
+个人单用户使用；没有多用户权限、日历写回、外部通知、多地区监测、NAS SMART 分析或服务器控制命令。详情是否可读取取决于采集权限和数据源；未知与失败会明确区分，不填入虚构成功状态。
 
-- 九种风格：纯黑、纯白、工业废土，以及六种马卡龙配色。彩色主题支持深浅模式，纯黑 / 纯白分别固定为对应明暗。
-- 课程颜色跟随主题，设置页不提供颜色或时区切换；默认以 `Asia/Shanghai` 展示课程与定时任务。
-- 明暗切换按“扩散 / 收回”交替播放，两种动画共用 900ms 非线性曲线；浏览器不支持 View Transitions 时直接切换。
-- 首次访问读取设备明暗偏好，之后保存手动选择；尊重系统“减少动态效果”。
-- 桌面总览集中展示信息；手机第一页为课表、双设备和项目，入口与资讯单独分页。表格和核心列表分页，避免把完整列表压进屏幕。
+### 外观和动效
 
-### 边界
+彩色、薄荷绿、天空蓝、薰衣紫、蜜桃橙、玫瑰粉、冰川青、奶油黄、可可棕、工业废土，共二十种深浅外观。配色入口只显示颜色名称和色块。
 
-面向个人登录使用；不是多用户监控平台。课表只读，不回写日历；没有服务器命令执行、重启或远程控制。告警只在站内展示，不发送邮件或推送。Windows Agent 仅主动上报；可使用带配置界面、托盘和登录自启动的原生安装版，也保留 Python 脚本接入方式。
+玻璃高光集中用于悬浮导航、菜单和卡片边缘；深色文字对比与稳定内容层优先。页面、菜单和控件采用减速过渡，导航指示器平滑移动；主题以 320ms 颜色过渡切换，不再用整屏扩散遮挡内容。尊重系统“减少动态效果”。中文字体自托管，含系统回退。
 
-网站可用性来自**面板所在服务器探测**，不代表多地区或所有用户的访问情况。GitHub 状态可能未读取、受限或限流；未读取的检查不会显示为成功。
+按实际内容宽度适配手机、平板和桌面，不锁定主体高度。手机使用四项悬浮导航：总览、课表、入口、更多。设置与动态最多深入一层，不再发布旧版 HTML 页面或中间预览入口。
 
-## 原生客户端
+## 客户端
 
-| 客户端 | 使用与构建 | 当前版本 |
+| 客户端 | 版本 | 说明 |
 | --- | --- | --- |
-| Android | [Kotlin / Compose 安卓应用](clients/android/README.md)，连接同一 HTTPS 后端；五套深浅风格、液态玻璃、天气、课表、双设备与设置 | 1.0.1 |
-| Windows | [原生电脑采集器](clients/windows-agent/README.md)，安装版、配置界面、托盘、登录自启动、DPAPI 加密凭据 | 1.0.0 |
+| [Android](clients/android/README.md) | 2.0.0 | Android 8+；完整折射需 Android 13+；登录凭据由 Keystore 加密；业务数据保存在服务器 |
+| [Windows 采集器](clients/windows-agent/README.md) | 1.0.0 | 安装版、配置界面、托盘、登录自启动；DPAPI 加密接入信息，主动上报 |
+| [NAS / Linux 采样](clients/nas-agent/README.md) | 随 v4 提供 | 标准库 Python，只读挂载宿主指标与指定卷，主动 HTTPS 上报；不控制 NAS |
 
-[下载安装包](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases)。公开包默认连接 `https://panel.example.com`，首次使用请填写自己的服务器；没有内置作者账号、Token 或数据。Android 登录凭据与会话以 Keystore 加密保存在手机，Windows 凭据以 DPAPI 加密保存在电脑；业务数据继续在服务器维护。
+[Release 下载](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.0.0)。公开安装包从脱敏源码重新构建，默认地址为 `https://panel.example.com`，首次使用请更换为自己的服务端。没有内置作者账号、日历、设备 Token 或真实监控数据。
 
-安卓需要同次更新的天气与外观配置后端接口。天气默认南京，可在设置检索并更改，服务器读取中国气象局网站数据并缓存；来源失效时保留旧数据。完整液态玻璃效果需要 Android 13+，Android 8—12 使用半透明降级背板。
+Android 的主题与光影偏好保存在设备；订阅、入口、服务、天气地点、保留期限等业务配置保存在服务器。Windows 1.0.0 未因本次界面重构改变。
 
-## 快速开始：本地体验
+## 快速开始
 
-需要 **Python 3.12+、Node.js 22.12+ 和 pnpm 11**。生产环境推荐 Linux；本地 Windows 可运行 API、采集器与前端。
+需要 Python 3.12+、Node.js 22.12+、pnpm 11。生产环境推荐 Linux + Nginx；前端可在开发机或 CI 构建，服务器不需要常驻 Node.js。
 
 ```bash
 git clone https://github.com/Jimmy-xuzimo/Chronos-Monitoring.git
 cd Chronos-Monitoring
 python -m venv .venv
-```
-
-安装依赖并构建前端：
-
-```bash
-# Linux / macOS；Windows 使用下面的 PowerShell 命令
+# Linux/macOS
 .venv/bin/python -m pip install -r backend/requirements.lock
-cd frontend
-pnpm install --frozen-lockfile
-pnpm build
-cd ..
-```
-
-```powershell
-# Windows PowerShell 7，在仓库根目录执行
-.venv\Scripts\python.exe -m pip install -r backend/requirements.lock
 pnpm --dir frontend install --frozen-lockfile
 pnpm --dir frontend build
 ```
 
-首次启动必须自行设置密码。初始账号为 `admin`，仓库**不提供默认密码**。
-
-```bash
-export PANEL_INITIAL_PASSWORD='请替换为你自己的长随机密码'
-export PANEL_COOKIE_SECURE=0  # 仅用于本机 HTTP 体验
-.venv/bin/python backend/app.py
-```
+Windows 使用 `.venv\Scripts\python.exe` 代替 `.venv/bin/python`。初始化账号为 `admin`，**没有默认密码**，首次启动必须自行设置：
 
 ```powershell
+# Windows PowerShell 7，终端一
 $env:PANEL_INITIAL_PASSWORD = Read-Host '设置首次登录密码' -MaskInput
-$env:PANEL_COOKIE_SECURE = '0' # 仅用于本机 HTTP 体验
+$env:PANEL_COOKIE_SECURE = '0' # 仅限本机 HTTP；生产使用 HTTPS 和 1
 .venv\Scripts\python.exe backend\app.py
-```
-
-在第二个终端启动采集器，并使用与 API 相同的 `PANEL_DATA` 路径；如未设置，两者默认均使用 `backend/data/`：
-
-```bash
-.venv/bin/python backend/collector.py
-```
-
-```powershell
+# 终端二，同一运行目录
 .venv\Scripts\python.exe backend\collector.py
 ```
 
-访问 **http://127.0.0.1:5000/**。第一次初始化后，`PANEL_INITIAL_PASSWORD` 不再覆盖已保存密码，可从环境中移除；账号和密码在“设置 → 安全”修改。
-
-**只启动 API 不会采集指标。** HTTP API 和独立采集器必须同时运行。不要通过启动多个 API 实例来采集数据。
-
-需要前端热更新时，在第三个终端运行 `pnpm --dir frontend dev`；Vite 默认将 `/api` 转发到本机 5000 端口。后端仍需启动，生产环境使用构建后的静态文件。
-
-## 首次配置
-
-公开版的课表、服务、入口和采集节点均为空，GitHub / 资讯数据源默认停用。空白卡片是正常状态。
-
-1. **课表**：添加自己的公网 ICS 链接，填写订阅名称、学期首周日期和周数。已有订阅链接不返回前端，留空表示保留原链接。演示 ICS 见 [examples/calendar.ics](examples/calendar.ics)，需要自行托管到公网 HTTPS 地址。
-2. **网站**：填写名称、URL 与预期状态码。需要登录的服务可设置 `200,302` 等预期值；探测不会自动跟随跳转，也不登录目标服务。
-3. **入口**：添加 HTTP(S) 地址，可使用局域网 IP 和自定义端口；收藏后优先出现在入口页。入口只跳转，不意味着云服务器能监测局域网服务。
-4. **GitHub**：填写自己的用户名；可选 Token 仅保存于服务器。用户名留空停用。Token 不会让面板读取私人仓库。
-5. **资讯**：填写自己的资讯站根地址，格式见[数据源说明](docs/data-sources.md)。留空停用，不是任意 RSS 或网页抓取器。
-6. **Windows 节点**：按[部署指南](docs/deployment.md#windows-采集节点)注册 Agent 并运行，服务器节点始终由本机采集器提供。
-
-## 架构与目录
-
-```text
-浏览器 ──HTTPS── Nginx ── /api/ ── Flask API ── SQLite
-                   └── frontend/dist          ↑
-                                 独立 collector
-                            指标 / 网站 / ICS / GitHub / 资讯
-Windows Agent ──主动 HTTPS 上报── /api/agent/report
+```bash
+# Linux/macOS：隐式输入，不把密码写入命令历史
+read -rs -p 'Initial password: ' PANEL_INITIAL_PASSWORD; echo
+export PANEL_INITIAL_PASSWORD
+export PANEL_COOKIE_SECURE=0  # 仅本机 HTTP
+.venv/bin/python backend/app.py
+# 第二个终端
+.venv/bin/python backend/collector.py
 ```
 
-```text
-clients/       Android 原生客户端与 Windows 安装版采集器
-backend/       Flask API、采集器、Windows Agent、集成与测试
-frontend/      React / TypeScript / Vite 工作台源码
-config/        Nginx、systemd 示例（专用 chronos 用户）
-docs/          部署、数据源与安全说明
-examples/      虚构 ICS、资讯 JSON 示例，不含个人数据
-scripts/       Agent 注册辅助工具、公开文件检查
-website/       GitHub Pages 项目介绍页，与登录面板分开部署
+打开 `http://127.0.0.1:5000`。API 与采集器必须使用相同的 `PANEL_DATA`，默认 `backend/data/`；生产建议设为独立的受限运行目录。启动后在设置中添加自己的订阅、入口、网站和资讯源。GitHub 留空时禁用同步；天气默认南京，可更改。
+
+生产部署、Nginx、后台服务、迁移、恢复账户和回退见 [部署指南](docs/deployment.md)。资讯 JSON 格式见 [数据源文档](docs/data-sources.md)。
+
+## 采集、存储与维护
+
+```mermaid
+flowchart LR
+    Web[网页] --> API[Flask API]
+    Android[Android] --> API
+    API --> DB[(SQLite / 配置)]
+    Collector[独立采集器] --> DB
+    Collector --> Sources[ICS / 网站 / GitHub / 资讯 / 天气]
+    Windows[Windows Agent] --> API
+    NAS[NAS Agent] --> API
 ```
 
-## 采集、存储与告警
-
-| 项目 | 默认行为 |
+| 内容 | 默认节奏 / 保留 |
 | --- | --- |
-| 资源 / Agent | 每 10 秒采样；首页曲线每分钟读取 24 小时历史 |
-| 网站 | 每 600 秒探测；证书通常每日检查，失败时可能重试 |
-| ICS / GitHub | 每 15 分钟同步；修改相关配置会触发重新同步 |
-| 资讯 | 每天中国时间 07:30；未发布、失败时每 15 分钟重试 |
-| 原始资源数据 | 保留 1 天 |
-| 分钟汇总 | 保留 30 天；查询较长范围时进一步聚合 |
-| 探测、已恢复提醒、资讯 | 默认保留 90 天 |
-| 清理 | 每周一中国时间 04:00 对应周期执行；停机错过后启动补做，因此到期数据可能额外保留至下一次清理 |
+| 资源采样 | 每 10 秒；原始 24h，分钟汇总 30 天 |
+| 网站探测 | 每 600 秒；证书每日检查 |
+| ICS / GitHub | 每 15 分钟 |
+| 天气 | 每 10 分钟缓存，来源异常保留旧结果 |
+| 资讯 | 中国时间每日 07:30，失败后重试 |
+| 清理 | 中国时间每周一 04:00；按配置清理过期数据，最多延后一周 |
 
-保留时限可在设置修改。运行目录含 `config.json`、`panel.sqlite3` 和锁文件，须持久化并与静态网站隔离。SQLite 使用 WAL；备份、迁移与恢复见[部署指南](docs/deployment.md)。
-
-服务连续失败 3 次进入告警，连续成功 2 次恢复；证书不足 30 天提醒、7 天升为紧急。CPU / 内存持续高负载、磁盘紧张、设备离线也可产生站内提醒。Windows 节点超过 45 秒未上报显示离线，超过 2 分钟产生提醒。
-
-API 返回采集时间与来源状态。同步失败保留上次成功结果并标记过期，不把课表同步异常当作“今天无课”。历史数据来自后台持续采集，关闭浏览器不会中断。
-
-## API 概览
-
-除会话、登录及专用 Agent 上报外，个人数据接口均要求登录。修改接口需要会话中的 `X-CSRF-Token`，Agent 上报改用独立 Bearer Token。
-
-| 路径 | 用途 |
-| --- | --- |
-| `GET /api/session`、`POST /api/login`、`POST /api/logout` | 会话与登录 |
-| `POST /api/credentials` | 修改账号密码，使其他会话失效 |
-| `GET /api/overview?node=server` | 汇总数据 |
-| `GET /api/stats?node=server` | 当前节点指标，兼容旧路径 |
-| `GET /api/history?node=server&range=24h` | 1h / 24h / 7d / 30d 历史 |
-| `GET /api/calendar`、`/api/services`、`/api/github`、`/api/news` | 数据源 |
-| `GET /api/news?date=YYYY-MM-DD`、`POST /api/news/sync` | 历史资讯与请求同步 |
-| `GET /api/services/<id>/history` | 最近 24 小时网站探测记录 |
-| `GET /api/alerts`、`POST /api/alerts/seen` | 站内提醒 |
-| `GET /api/config`、`PUT /api/config` | 脱敏配置读取与更新 |
-| `GET /api/nodes`、`POST /api/agents`、`DELETE /api/agents/<id>` | 节点查看、注册与撤销 |
-| `POST /api/agent/report` | Windows 节点上报 |
-
-## 安全与公开版说明
-
-- 密码经 PBKDF2 保存，会话密钥首次随机生成；Cookie 使用 HttpOnly / SameSite，生产必须启用 Secure 并使用 HTTPS。
-- 登录节流、CSRF 检查、请求大小限制；订阅拉取校验公网地址，逐跳绑定 DNS 结果，设置大小 / 超时限制。
-- 订阅和探测只支持公网 HTTP(S) 的 80 / 443 端口；GitHub Token、订阅 URL、设备 Token 不应写进源码或前端。
-- 公网探测不支持私网、回环、链路本地地址及自定义端口；可跳转的局域网入口与可监测对象是两回事。
-- 示例 systemd 使用专用用户，采集部分系统信息时可能权限不足；此时应明确显示未知，而非放宽整机权限。
-- 没有安全审计或生产 SLA 承诺。详细限制与脱敏清单见[安全说明](docs/security.md)。
+故障 / 资讯记录默认 90 天；未恢复提醒与账户凭据不会被历史清理删除。SQLite 与配置备份仍需由部署者安排，应用不提供数据库磁盘加密。
 
 ## 验证与贡献
 
 ```bash
-# 已安装后端依赖后；测试另需 pytest
-.venv/bin/python -m pip install pytest
-.venv/bin/python -m pytest backend/tests -q
+python -m pip install -r backend/requirements.lock pytest
+python -m pytest backend/tests -q
 pnpm --dir frontend build
 python scripts/check_public.py
+python scripts/build_demo.py  # 可选：打包 Pages 虚构演示
 ```
 
-Windows 将 `.venv/bin/python` 替换为 `.venv\Scripts\python.exe`。测试使用临时数据目录与虚构课表 / 节点，不连接个人设备。CI 执行后端测试、前端构建及公开文件检查；介绍页由单独的 Pages 工作流发布。
+CI 分别验证公开源码 / 前端 / 后端、Android / Windows 编译与 Pages 部署。具体结果请看对应提交的 [Actions](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/actions)，本地通过不代表云端已完成。详见 [验证记录](docs/VALIDATION.md) 和 [v4 更新说明](docs/CHANGELOG.md)。
 
-提交前不要包含 `backend/data/`、运行配置、Token、真实课程、私人入口、数据库、日志或真实设备截图。欢迎通过 Issue / PR 说明复现步骤、操作系统和浏览器版本。
-
-## 常见问题
-
-**登录后一直等待数据？** 检查独立 collector 是否运行、API 与 collector 的 `PANEL_DATA` 是否一致，以及该目录是否可写。
-
-**本地 HTTP 登录后 Cookie 不生效？** 本机体验可设置 `PANEL_COOKIE_SECURE=0`；生产切回 `1` 并通过 HTTPS 访问。
-
-**GitHub 显示未读取？** 公开 PR 列表与逐个查询检查是分开的。无 Token 每轮最多补充最近 1 个进行中 PR，有 Token 为 3 个；其余明确显示未读取。来源受限时保留旧数据。
-
-**资讯不能读取？** 需要 `data/index.json` 和日期 JSON，不能只提供新闻网页。发布当天的日期、站点公网可达性及 JSON 结构都要满足约定。
-
-**时区在哪里改？** 当前界面固定中国时区，课表事件仍按 ICS 自身时区正确解析；不提供界面时区开关。
-
-**忘记密码？** 不要直接删除配置或数据库；它们还保存订阅与设备授权。先离线备份，在服务器上使用 `settings.hash_password()` 更新配置中的密码并递增 `auth_version`，重启 API。具体步骤见[部署指南](docs/deployment.md#恢复账号)。
-
-**从旧版升级？** v3 替换了旧版静态前端和采集方式。不要把新旧进程、运行目录混用；先预览并备份原静态目录、配置、数据库和服务文件，使用独立数据目录迁移后再切换 Nginx。
+提交前排除运行配置、数据库、Token、真实课表、私人地址、密钥、日志和真实设备截图。公开检查器只检测部分明显问题，不能代替人工审查。Android 构建、签名与设备验证边界见其独立 README。
 
 ## 使用许可
 
-延续原仓库说明：本项目可用于个人服务器部署与二次修改。本仓库尚未附标准开源许可证；公开可见不等于 MIT / Apache 授权，其他使用或再分发需求请先联系仓库维护者。
+延续原仓库说明：本项目可用于个人服务器部署与二次修改，尚未附标准开源许可证；公开可见不等于 MIT / Apache 授权。其他使用与再分发需求请先联系维护者。
+
+QmDeve AndroidLiquidGlassView 为第三方 MIT 代码，原许可保留在客户端。Workbench Sans SC 是 Noto Sans SC 的子集衍生字体，遵循 SIL OFL 1.1，许可证与来源随字体发布。SVG 入口图案为本项目绘制，第三方代码与字体不归为本项目原创。

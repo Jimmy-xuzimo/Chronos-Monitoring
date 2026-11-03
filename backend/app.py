@@ -193,9 +193,12 @@ def add_agent():
     import hashlib
     cfg=load()
     if len(cfg.get('agents',[]))>=10:return jsonify(message='最多 10 个采集节点'),400
-    name=str((request.get_json() or {}).get('name','新设备'))[:80]
+    payload=request.get_json() or {}
+    name=str(payload.get('name','新设备'))[:80]
+    kind=payload.get('kind','windows')
+    if kind not in ['windows','nas','linux']:return jsonify(message='设备类型无效'),400
     token=secrets.token_urlsafe(32);id=secrets.token_hex(6)
-    cfg.setdefault('agents',[]).append({'id':id,'name':name,'created':time.time(),'token_hash':hashlib.sha256(token.encode()).hexdigest()})
+    cfg.setdefault('agents',[]).append({'id':id,'name':name,'kind':kind,'created':time.time(),'token_hash':hashlib.sha256(token.encode()).hexdigest()})
     save(cfg);return jsonify(id=id,token=token,name=name),201
 
 @app.delete('/api/agents/<id>')

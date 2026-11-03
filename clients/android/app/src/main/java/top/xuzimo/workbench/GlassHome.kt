@@ -28,6 +28,8 @@ import java.util.Locale
         val wide=maxWidth>=680.dp
         val shortWide=wide&&maxHeight<440.dp
         LazyColumn(Modifier.fillMaxSize().testTag("home-list"),contentPadding=PaddingValues(start=20.dp,end=20.dp,top=4.dp,bottom=16.dp),verticalArrangement=Arrangement.spacedBy(if(compact)6.dp else 10.dp)) {
+            val active=model.overview.rows("alerts").filter{it.isNull("resolved")}
+            if(active.isNotEmpty())item{GlassCard(Modifier.clickable{more("提醒中心")},inset=12.dp){Text("${active.size} 项需要关注",fontWeight=FontWeight.SemiBold,fontSize=12.sp,color=Orange);active.take(2).forEach{Text(it.s("title"),fontSize=11.sp,maxLines=1,overflow=androidx.compose.ui.text.style.TextOverflow.Ellipsis)}}}
             if(shortWide){
                 item{Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.spacedBy(10.dp),verticalAlignment=Alignment.Top){Column(Modifier.weight(1f)){WeatherClock(model.overview.obj("weather"),now,false){more("天气设置")}};Column(Modifier.weight(1f)){TodayGlass(model,now,navigate,compact)}}}
                 item{HealthGlass(model,navigate,compact)}
@@ -40,6 +42,7 @@ import java.util.Locale
                 item { WeatherClock(model.overview.obj("weather"),now,false){more("天气设置")} }
                 item { TodayGlass(model,now,navigate,compact) };item { HealthGlass(model,navigate,compact) };item { CertificatesGlass(model,navigate) };item { ProjectGlass(model,navigate) }
             }
+            item { HomeBookmarks(model){navigate("入口")} }
             item { NewsGlass(model,more) }
             item { Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween) { Caption(model.config.obj("weather_location").s("name","南京")+" · 中国标准时间");Caption("服务器同步 "+friendlyTime(model.overview.optDouble("server_time",0.0)).substringAfter(' ')) } }
         }
@@ -51,9 +54,9 @@ import java.util.Locale
     val city=data.s("city",source.obj("location").s("name","南京"));val scale=androidx.compose.ui.platform.LocalDensity.current.fontScale
     fun temp(key:String)=if(data.isNull(key)||!data.has(key))"—"else "${data.optDouble(key).toInt()}°"
     Column(Modifier.fillMaxWidth().padding(horizontal=2.dp,vertical=6.dp),verticalArrangement=Arrangement.spacedBy(4.dp)){
-        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){Caption("${greeting(now.hour)}");Row(Modifier.clickable{detail=true},verticalAlignment=Alignment.CenterVertically){Icon(Icons.Outlined.LocationOn,null,Modifier.size(12.dp),tint=p.accent);Text(city,fontSize=12.sp,maxLines=1);Icon(Icons.Outlined.ChevronRight,"天气详情",Modifier.size(14.dp))}}
+        Row(Modifier.fillMaxWidth(),horizontalArrangement=Arrangement.SpaceBetween,verticalAlignment=Alignment.CenterVertically){Caption("${greeting(now.hour)}，朋友");Row(Modifier.clickable{detail=true},verticalAlignment=Alignment.CenterVertically){Icon(Icons.Outlined.LocationOn,null,Modifier.size(12.dp),tint=p.accent);Text(city,fontSize=12.sp,maxLines=1);Icon(Icons.Outlined.ChevronRight,"天气详情",Modifier.size(14.dp))}}
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically){
-            BoxWithConstraints(Modifier.weight(1f)){val font=((maxWidth.value-24)/(2.9f*scale)).coerceIn(24f,42f).sp;Row(verticalAlignment=Alignment.Bottom){Text(now.format(DateTimeFormatter.ofPattern("HH:mm")),fontSize=font,lineHeight=font*1.08f,fontWeight=FontWeight.Light,maxLines=1,softWrap=false,fontFamily=if(p.id=="industrial")androidx.compose.ui.text.font.FontFamily.Monospace else androidx.compose.ui.text.font.FontFamily.Default);Text(now.format(DateTimeFormatter.ofPattern(":ss")),fontSize=(14/scale).sp,color=p.accent,modifier=Modifier.padding(bottom=4.dp))}}
+            BoxWithConstraints(Modifier.weight(1f)){val font=((maxWidth.value-24)/(2.9f*scale)).coerceIn(24f,42f).sp;Row(verticalAlignment=Alignment.Bottom){Text(now.format(DateTimeFormatter.ofPattern("HH:mm")),fontSize=font,lineHeight=font*1.08f,fontWeight=FontWeight.Normal,maxLines=1,softWrap=false,fontFamily=if(p.id=="industrial")androidx.compose.ui.text.font.FontFamily.Monospace else androidx.compose.ui.text.font.FontFamily.Default);Text(now.format(DateTimeFormatter.ofPattern(":ss")),fontSize=(14/scale).sp,color=p.accent,modifier=Modifier.padding(bottom=4.dp))}}
             Row(Modifier.clickable{detail=true},verticalAlignment=Alignment.CenterVertically){WeatherArt(data.optInt("condition_code",1),Modifier.size(34.dp));Column(horizontalAlignment=Alignment.End){Text(temp("temperature"),fontSize=(32/scale).sp,lineHeight=(36/scale).sp,fontWeight=FontWeight.Light);Caption(data.s("condition").ifBlank{"同步中"})}}
         }
         Row(Modifier.fillMaxWidth(),verticalAlignment=Alignment.CenterVertically,horizontalArrangement=Arrangement.SpaceBetween){Text(now.format(DateTimeFormatter.ofPattern("yyyy年M月d日 EEE",Locale.CHINA)),Modifier.weight(1f),fontSize=(11/scale.coerceAtMost(1.15f)).sp,lineHeight=14.sp,maxLines=1);Caption("${temp("low")} / ${temp("high")}")}
@@ -79,7 +82,7 @@ import java.util.Locale
     val calendar=model.overview.obj("calendar");val events=calendar.rows("events");val today=events.filter{courseDay(it)==now.toLocalDate()}
     val current=today.firstOrNull{!it.optBoolean("untimed")&&!it.optBoolean("all_day")&&courseTime(it,"start")?.isAfter(now)==false&&courseTime(it,"end")?.isAfter(now)==true}
     val next=events.filter{!it.optBoolean("untimed")&&!it.optBoolean("all_day")&&courseTime(it,"start")?.isAfter(now)==true}.minByOrNull{courseTime(it,"start")!!.toInstant()}
-    val previewCount=if(compact)2 else 3
+    val previewCount=3
     HomeHeading(if(today.isEmpty())"下一节课"else"今日课程",if(today.size>previewCount)"查看全部 ${today.size} 门"else if(current!=null)"正在上课"else"查看课表"){navigate("课表")}
     GlassCard(inset=if(compact)10.dp else 14.dp){
         calendar.rows("sources").firstOrNull{it.s("status")!="ok"}?.let{SourceNote(it)}
@@ -94,7 +97,12 @@ import java.util.Locale
     HomeHeading("性能监控","24h · 详细"){navigate("设备")}
     val nodes=model.overview.rows("nodes")
     if(nodes.isEmpty())GlassCard{Empty("正在连接设备")}
-    Column(Modifier.testTag("home-performance")){nodes.chunked(2).forEach{row->Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){row.forEach{node->NodeCard(node,model.stats[node.s("id")],model.homeHistories[node.s("id")],Modifier.weight(1f),compact)};if(row.size==1)Spacer(Modifier.weight(1f))}}
+    BoxWithConstraints(Modifier.testTag("home-performance")){
+        if(maxWidth>=600.dp)Row(horizontalArrangement=Arrangement.spacedBy(10.dp)){nodes.forEach{node->NodeCard(node,model.stats[node.s("id")],model.homeHistories[node.s("id")],Modifier.weight(1f).clickable{model.selectedNode=node.s("id");navigate("设备")},false)}}
+        else GlassCard(inset=12.dp,spacing=0.dp){nodes.forEachIndexed{index,node->
+            PulseRow(node,model.stats[node.s("id")],model.homeHistories[node.s("id")]){model.selectedNode=node.s("id");navigate("设备")}
+            if(index<nodes.lastIndex)HorizontalDivider(color=LocalGlass.current.muted.copy(alpha=.16f))
+        }}
     }
 }
 

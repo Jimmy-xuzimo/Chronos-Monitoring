@@ -1,11 +1,11 @@
 {
   "name": "chronos-workspace",
   "private": true,
-  "version": "3.0.0",
+  "version": "4.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc --noEmit && vite build && node legacy.mjs"
+    "build": "tsc --noEmit && vite build"
   },
   "dependencies": {
     "lucide-react": "^0.577.0",
