@@ -1,0 +1,97 @@
+/* Monitoring-specific modules; shared visual foundations match Chronos Widgets. */
+.monitoring-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, 34px);
+  gap: 16px;
+}
+.focus-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 28px 0 20px;
+  padding: 4px;
+  background: var(--line);
+  border-radius: 15px;
+}
+.focus-tabs button {
+  flex: 1;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 5px;
+  border-radius: 11px;
+  background: transparent;
+  font-size: 12px;
+  color: var(--muted);
+  transition: background .22s var(--ease), color .22s var(--ease);
+}
+.focus-tabs [aria-selected=true] {
+  color: var(--ink);
+  background: rgb(var(--surface)/.9);
+  box-shadow: 0 3px 8px #19233b08;
+}
+.focus-panel {
+  padding: 24px;
+  min-height: 252px;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: radial-gradient(at 0 0, var(--glow1), transparent 90%), rgb(var(--surface)/.45);
+}
+.focus-kicker { font-size: 11px; color: var(--muted); }
+.focus-panel h4 { font-size: 26px; line-height: 1.4; margin: 24px 0 12px; letter-spacing: -.035em; }
+.focus-panel p { font-size: 13px; }
+.focus-detail { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding-top: 16px; margin-top: 24px; font-size: 10px; color: var(--muted); }
+.focus-devices { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-top: 24px; }
+.focus-devices span { font-size: 11px; color: var(--muted); }
+.focus-devices b { display: block; font-size: 28px; font-weight: 550; color: var(--ink); font-variant-numeric: tabular-nums; }
+.focus-devices small { font-size: 11px; }
+.site-demo-row { display: flex; justify-content: space-between; gap: 12px; padding: 7px 0; font-size: 12px; }
+.site-demo-row .status-dot { width: 4px; height: 4px; margin-left: 5px; }
+.site-demo-row b { font-weight: 550; font-variant-numeric: tabular-nums; }
+.platform-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.platform-grid .feature-card { padding: 28px; display: flex; flex-direction: column; align-items: flex-start; }
+.platform-grid h3 { font-size: 26px; }
+.platform-grid p { font-size: 13px; flex: 1; }
+.platform-grid .text-link { margin-top: 16px; }
+.agent-note { display: flex; gap: 20px; align-items: center; padding: 24px 0; margin-top: 20px; border-bottom: 1px solid var(--line); }
+.agent-note .catalog-icon { margin: 0; }
+.agent-note p { font-size: 12px; flex: 1; }
+.agent-note b { color: var(--ink); font-weight: 600; }
+.agent-note .text-link { white-space: nowrap; }
+.catalog-icon svg { width: 25px; height: 25px; }
+.deploy-actions { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+[data-palette=industrial] .focus-tabs,
+[data-palette=industrial] .focus-tabs button,
+[data-palette=industrial] .focus-panel { border-radius: 7px; }
+@media (max-width: 900px) {
+  .platform-grid { gap: 16px; }
+  .platform-grid .feature-card { padding: 22px; }
+  .platform-grid h3 { font-size: 23px; }
+  .platform-grid p { font-size: 12px; }
+  .focus-panel { padding: 20px; }
+  .focus-devices { gap: 8px; }
+  .nav nav { gap: 14px; }
+}
+@media (max-width: 640px) {
+  .platform-grid { grid-template-columns: 1fr; }
+  .platform-grid .feature-card { padding: 28px; }
+  .platform-grid h3 { font-size: 28px; }
+  .platform-grid .card-meta { margin-bottom: 20px; }
+  .platform-grid p { font-size: 12px; }
+  .agent-note { flex-wrap: wrap; gap: 12px; }
+  .agent-note p { flex-basis: calc(100% - 44px); }
+  .agent-note .text-link { margin-left: 37px; }
+  .focus-tabs button { font-size: 11px; }
+  .focus-panel { padding: 20px; }
+  .focus-panel h4 { font-size: 24px; }
+  .focus-devices b { font-size: 25px; }
+  .focus-devices span { font-size: 10px; }
+}
+@media (max-width: 350px) {
+  .focus-tabs { gap: 2px; }
+  .focus-tabs button { font-size: 10px; }
+  .focus-panel { padding: 16px; }
+  .focus-devices { gap: 6px; }
+  .monitoring-swatches { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .focus-tabs button { transition: none; }
+}

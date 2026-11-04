@@ -2,7 +2,7 @@ name: Deploy project website
 on:
   push:
     branches: [main]
-    paths: ["website/**", "frontend/**", "scripts/build_demo.py", ".github/workflows/pages.yml"]
+    paths: ["website/**", "frontend/**", "scripts/build_demo.py", "scripts/check_site.py", ".github/workflows/pages.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -34,6 +34,8 @@ jobs:
       - run: pnpm --dir frontend install --frozen-lockfile
       - run: pnpm --dir frontend build
       - run: python scripts/build_demo.py
+      - run: python scripts/check_public.py
+      - run: python scripts/check_site.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
