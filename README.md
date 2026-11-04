@@ -48,12 +48,12 @@
 | 客户端 | 版本 | 说明 |
 | --- | --- | --- |
 | [Android](clients/android/README.md) | 2.0.0 | Android 8+；完整折射需 Android 13+；登录凭据由 Keystore 加密；业务数据保存在服务器 |
-| [Windows 采集器](clients/windows-agent/README.md) | 1.0.0 | 安装版、配置界面、托盘、登录自启动；DPAPI 加密接入信息，主动上报 |
+| [Windows 采集器](clients/windows-agent/README.md) | [1.2.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/windows-agent-v1.2.0) | 紧凑固定彩色界面、独立芯片上传图标、暂停 / 电池控制、隐私开关；DPAPI 加密，低频后台刷新 |
 | [NAS / Linux 采样](clients/nas-agent/README.md) | 随 v4 提供 | 标准库 Python，只读挂载宿主指标与指定卷，主动 HTTPS 上报；不控制 NAS |
 
-[Release 下载](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.0.0)。公开安装包从脱敏源码重新构建，默认地址为 `https://panel.example.com`，首次使用请更换为自己的服务端。没有内置作者账号、日历、设备 Token 或真实监控数据。
+[完整客户端 v4.0.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.0.0) · [Windows 采集器 1.2.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/windows-agent-v1.2.0)。公开安装包从脱敏源码重新构建，默认地址为 `https://panel.example.com`，首次使用请更换为自己的服务端。没有内置作者账号、日历、设备 Token 或真实监控数据。
 
-Android 的主题与光影偏好保存在设备；订阅、入口、服务、天气地点、保留期限等业务配置保存在服务器。Windows 1.0.0 未因本次界面重构改变。
+Android 的主题与光影偏好保存在设备；订阅、入口、服务、天气地点、保留期限等业务配置保存在服务器。Windows 采集器 1.2.0 独立更新：固定彩色、无滚动和主题切换；复用 HTTP 连接，暂停时停止采样，进程明细每分钟更新。原加密配置兼容。界面、数据边界和实测范围见 [采集器说明](clients/windows-agent/README.md)。
 
 ## 快速开始
 

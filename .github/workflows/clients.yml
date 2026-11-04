@@ -13,9 +13,16 @@ jobs:
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Audit public source
+        run: python scripts/check_public.py
       - name: Compile native agent and installer
         shell: pwsh
         run: ./clients/windows-agent/build.ps1
+      - name: Verify agent configuration and privacy controls
+        shell: pwsh
+        run: ./clients/windows-agent/test.ps1
+      - name: Audit Windows payload and installer
+        run: python scripts/check_public.py --binary clients/windows-agent/WorkbenchAgent.exe --binary clients/windows-agent/WorkbenchAgentSetup.exe
       - uses: actions/upload-artifact@v4
         with:
           name: windows-agent-installer
