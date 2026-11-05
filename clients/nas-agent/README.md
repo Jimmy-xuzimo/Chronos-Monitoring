@@ -1,5 +1,7 @@
 # NAS / Linux 采样
 
+> 旧接口兼容客户端。跨平台统一采集请参阅独立 [Chronos Agents](https://github.com/Jimmy-xuzimo/Chronos-Agents)（[产品网页](https://jimmy-xuzimo.github.io/Chronos-Agents/)）。新旧协议不同，迁移前请阅读 [三项目接入与迁移](../../docs/CHRONOS_ECOSYSTEM.md)，确认后再停止旧采集器。
+
 `backend/nas_agent.py` 用 Python 标准库读取宿主机指标，每 10 秒通过 HTTPS 主动上报。此目录提供可选 Docker Compose 示例。NAS 是独立设备，不会被显示成云服务器；网站探测仍由云服务器负责。
 
 ## 注册

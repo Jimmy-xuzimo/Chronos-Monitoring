@@ -23,3 +23,8 @@ python -m http.server 5081 --bind 127.0.0.1 --directory website
 `.github/workflows/pages.yml` 构建、打包并发布到既有 GitHub Pages。演示适配器只用于此公开静态站点，不能复制到个人生产面板。生产面板继续使用真实 Flask 登录与鉴权。
 
 2026-11-04 改版的视口、配色、键盘交互与演示联调记录见 [网站验证说明](../docs/website-validation.md)。
+
+
+## 三项目统一更新
+
+系列切换、职责关系、跨仓库链接与共享视觉层见 [Chronos Pages 维护说明](../docs/CHRONOS_WEBSITES.md)。

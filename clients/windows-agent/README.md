@@ -1,5 +1,7 @@
 # Chronos Agent · Windows 采集器 1.2.0
 
+> 旧接口兼容客户端。跨平台统一采集请参阅独立 [Chronos Agents](https://github.com/Jimmy-xuzimo/Chronos-Agents)（[产品网页](https://jimmy-xuzimo.github.io/Chronos-Agents/)）。新旧协议不同，迁移前请阅读 [三项目接入与迁移](../../docs/CHRONOS_ECOSYSTEM.md)，确认后再停止旧采集器。
+
 轻量的 Windows 原生托盘程序，将电脑指标主动上传到自己的 Chronos 工作台。C# / Windows Forms、.NET Framework 4.8，不依赖 Python、Electron、WebView 或额外常驻服务。
 
 ![固定彩色界面，全部为虚构演示数据](images/agent-compact.png)

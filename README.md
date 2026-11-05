@@ -10,6 +10,19 @@
 
 > A self-hosted personal workspace for ICS calendars, cloud/NAS/desktop metrics, service certificates, GitHub activity, daily news, and bookmarks. Configure your own data after signing in.
 
+## Chronos 系列
+
+课程、设备、网站证书、入口与动态，在自己的服务器统一维护。 三个项目可以分别使用，也可按需连接。
+
+| 项目 | 作用 | 链接 |
+| --- | --- | --- |
+| **Chronos Monitoring** | 工作台 | [产品网页](https://jimmy-xuzimo.github.io/Chronos-Monitoring/) · [源码](https://github.com/Jimmy-xuzimo/Chronos-Monitoring) · [文档](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/blob/main/docs/deployment.md) |
+| **Chronos Widgets** | 桌面组件 | [产品网页](https://jimmy-xuzimo.github.io/Chronos-Widgets/) · [源码](https://github.com/Jimmy-xuzimo/Chronos-Widgets) · [文档](https://github.com/Jimmy-xuzimo/Chronos-Widgets/blob/main/docs/GETTING_STARTED.md) |
+| **Chronos Agents** | 设备采集 | [产品网页](https://jimmy-xuzimo.github.io/Chronos-Agents/) · [源码](https://github.com/Jimmy-xuzimo/Chronos-Agents) · [文档](https://github.com/Jimmy-xuzimo/Chronos-Agents/blob/main/docs/DEPLOYMENT.md) |
+
+设备 → Agents Hub → Monitoring 后端适配 → Widgets。Agents 可独立运行；Widgets 使用工作台账号，不能直接用 Hub 密码或配对码登录。详情见 [三项目接入与迁移](docs/CHRONOS_ECOSYSTEM.md)。
+
+
 ## 这次更新
 
 - **统一的新界面**：十套深浅主题、马卡龙渐变、悬浮玻璃模块、清晰文字与非线性动效；工业废土使用独立的锈橙、石墨和小圆角。
@@ -48,8 +61,9 @@
 | 客户端 | 版本 | 说明 |
 | --- | --- | --- |
 | [Android](clients/android/README.md) | 2.0.0 | Android 8+；完整折射需 Android 13+；登录凭据由 Keystore 加密；业务数据保存在服务器 |
-| [Windows 采集器](clients/windows-agent/README.md) | [1.2.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/windows-agent-v1.2.0) | 紧凑固定彩色界面、独立芯片上传图标、暂停 / 电池控制、隐私开关；DPAPI 加密，低频后台刷新 |
-| [NAS / Linux 采样](clients/nas-agent/README.md) | 随 v4 提供 | 标准库 Python，只读挂载宿主指标与指定卷，主动 HTTPS 上报；不控制 NAS |
+| [Chronos Agents](https://github.com/Jimmy-xuzimo/Chronos-Agents) | 独立项目 | 新的多端统一采集与 Hub；Windows / macOS 原生窗口、Linux / NAS 网页管理、Android App；通过后端只读适配接入，见 [迁移说明](docs/CHRONOS_ECOSYSTEM.md) |
+| [旧 Windows 采集器](clients/windows-agent/README.md) | [1.2.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/windows-agent-v1.2.0) | 保留旧接口兼容；紧凑原生窗口、托盘、暂停、电池控制与 DPAPI 凭据保护 |
+| [旧 NAS / Linux 采样](clients/nas-agent/README.md) | 随 v4 提供 | 保留旧接口兼容；Python 只读采样、主动上报，不控制 NAS |
 
 [完整客户端 v4.0.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.0.0) · [Windows 采集器 1.2.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/windows-agent-v1.2.0)。公开安装包从脱敏源码重新构建，默认地址为 `https://panel.example.com`，首次使用请更换为自己的服务端。没有内置作者账号、日历、设备 Token 或真实监控数据。
 

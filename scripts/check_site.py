@@ -40,3 +40,14 @@ for name in ('light', 'dark'):
     assert (SITE / f'assets/workspace-{name}.png').is_file()
 assert 'prefers-reduced-motion' in (SITE / 'style.css').read_text(encoding='utf-8')
 print(f'Product site passed: {len(page.links)} links, local assets, demo entry, theme previews.')
+
+# All three product pages share the same family navigation and integration guide.
+family_html = (Path(__file__).resolve().parents[1]/'website/index.html').read_text(encoding='utf-8')
+assert 'aria-label="Chronos 系列项目"' in family_html
+for product in ('Monitoring', 'Widgets', 'Agents'):
+    assert f'https://jimmy-xuzimo.github.io/Chronos-{product}/' in family_html
+    assert f'https://github.com/Jimmy-xuzimo/Chronos-{product}' in family_html
+for asset in ('suite.css', 'suite.js'):
+    assert (Path(__file__).resolve().parents[1]/'website'/asset).is_file()
+assert (Path(__file__).resolve().parents[1]/'docs/CHRONOS_ECOSYSTEM.md').is_file()
+print('Chronos family navigation, repository links and integration guide verified.')
