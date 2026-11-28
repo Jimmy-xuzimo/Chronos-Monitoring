@@ -25,6 +25,7 @@ jobs:
         run: python scripts/check_public.py --binary clients/windows-agent/WorkbenchAgent.exe --binary clients/windows-agent/WorkbenchAgentSetup.exe
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: windows-agent-installer
           path: clients/windows-agent/WorkbenchAgentSetup.exe
   android:
@@ -42,5 +43,6 @@ jobs:
         run: bash gradlew :app:assembleDebug :app:lintDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
+          retention-days: 7
           name: android-development-apk
           path: clients/android/app/build/outputs/apk/debug/app-debug.apk
