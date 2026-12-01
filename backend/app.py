@@ -10,7 +10,7 @@ from zoneinfo import ZoneInfo,ZoneInfoNotFoundError
 from flask import Flask,jsonify,request,session,send_from_directory
 from werkzeug.middleware.proxy_fix import ProxyFix
 from settings import load,save,public,update,verify_password,hash_password
-from store import cache,db,alerts
+from store import DATA,cache,db,alerts,dismiss_alert,clear_alerts
 from nodes import list_nodes,authenticate_agent,validate_report,receive
 
 app=Flask(__name__,static_folder=None)
@@ -107,8 +107,27 @@ def overview():
     cfg=load()
     node=request.args.get('node','server')
     if node!='server' and node not in [a['id'] for a in cfg.get('agents',[])]:return jsonify(message='节点不存在'),404
+    return overview_payload(cfg,node)
+
+def overview_payload(cfg,node):
     selected=source('stats' if node=='server' else 'node:'+node,35 if node=='server' else 45)
     return jsonify(stats=selected,collector=source('collector',35),node_id=node,nodes=list_nodes(cfg),calendar=calendar_data(),services=service_data(),github=source('github',2100),news=source('news',100000),weather=weather_source(cfg),alerts=alerts(),entries=cfg['entries'],timezone=cfg['timezone'],server_time=time.time())
+
+@app.get('/api/rustdesk')
+@authenticated
+def rustdesk_overview():
+    ranges = {'1h': (3600, 60), '6h': (21600, 120), '24h': (86400, 600), '7d': (604800, 3600)}
+    selected = request.args.get('range', '6h')
+    if selected not in ranges:
+        return jsonify(message='不支持的时间范围'), 400
+    window, stride = ranges[selected]
+    now = int(time.time())
+    with db() as connection:
+        points = [dict(row) for row in connection.execute('''
+            SELECT MAX(ts) AS ts, AVG(rx) AS rx, AVG(tx) AS tx
+            FROM rustdesk_minutes WHERE ts >= ? GROUP BY ts / ? ORDER BY ts
+        ''', (now - window, stride))]
+    return jsonify(snapshot=source('rustdesk', 55), points=points, start=now-window, end=now)
 
 def weather_source(cfg):
     from weather import key,location
@@ -239,6 +258,18 @@ def seen():
     with db() as c:c.execute('UPDATE alerts SET seen=1')
     return jsonify(ok=True)
 
+@app.delete('/api/alerts/<int:alert_id>')
+@authenticated
+def delete_alert(alert_id):
+    dismiss_alert(alert_id)
+    return jsonify(ok=True, items=alerts())
+
+@app.post('/api/alerts/clear')
+@authenticated
+def clear_all_alerts():
+    clear_alerts()
+    return jsonify(ok=True, items=alerts())
+
 @app.get('/api/config')
 @authenticated
 def config_get():return jsonify(public(load()))
@@ -257,5 +288,11 @@ def static(path='index.html'):
     if path in ['login.html','settings.html']:path='index.html'
     if not (DIST/path).is_file():return send_from_directory(DIST,'index.html')
     return send_from_directory(DIST,path)
+
+# Opt-in reader integration. This file lives in the private runtime directory.
+hub_config = DATA / 'hub-connection.json'
+if hub_config.is_file():
+    from chronos_hub import Hub, install
+    install(app, authenticated, Hub.from_file(hub_config), lambda node: overview_payload(load(),node))
 
 if __name__=='__main__':app.run(host='127.0.0.1',port=int(os.environ.get('PORT','5000')))

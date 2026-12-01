@@ -1,0 +1,122 @@
+@font-face {
+  font-family: 'WorkbenchCore';
+  src: url('../../public/fonts/workbench-core-v1.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --font-sans: 'WorkbenchCore', -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'PingFang SC', 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+  /* Light Palette */
+  --bg: #f4f6fa;
+  --bg-elevated: #ffffff;
+  --surface: rgba(255, 255, 255, 0.78);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --surface-inset: rgba(241, 245, 249, 0.78);
+  --surface-hover: rgba(15, 23, 42, 0.045);
+
+  --text: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+
+  --border: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.14);
+  --edge: rgba(255, 255, 255, 0.85);
+
+  /* Accent defaults (overridden by theme engine) */
+  --accent: #2563eb;
+  --accent-strong: #1d4ed8;
+  --accent-soft: rgba(37, 99, 235, 0.10);
+  --accent-glow: rgba(37, 99, 235, 0.22);
+  --on-accent: #ffffff;
+
+  /* Semantic */
+  --good: #059669;
+  --good-soft: rgba(5, 150, 105, 0.11);
+  --warn: #d97706;
+  --warn-soft: rgba(217, 119, 6, 0.12);
+  --danger: #dc2626;
+  --danger-soft: rgba(220, 38, 38, 0.11);
+
+  /* Charts */
+  --chart-rx: #2563eb;
+  --chart-tx: #0d9488;
+  --chart-cpu: var(--accent);
+  --chart-mem: #8b5cf6;
+
+  /* Ambient Orbs */
+  --orb-1: rgba(56, 189, 248, 0.22);
+  --orb-2: rgba(99, 102, 241, 0.16);
+  --orb-3: rgba(14, 165, 233, 0.12);
+
+  /* Radii & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --blur: 20px;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-card: 0 4px 20px -2px rgba(15, 23, 42, 0.05), 0 1px 3px rgba(15, 23, 42, 0.03);
+  --shadow-float: 0 18px 48px -12px rgba(15, 23, 42, 0.18), 0 2px 6px rgba(15, 23, 42, 0.06);
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --sidebar-width: 244px;
+  --topbar-height: 62px;
+  --gap: 18px;
+  --card-pad: 20px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #090d16;
+  --bg-elevated: #111827;
+  --surface: rgba(17, 24, 39, 0.72);
+  --surface-strong: rgba(20, 28, 44, 0.90);
+  --surface-inset: rgba(15, 23, 42, 0.65);
+  --surface-hover: rgba(255, 255, 255, 0.06);
+
+  --text: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.15);
+  --edge: rgba(255, 255, 255, 0.10);
+
+  --good: #34d399;
+  --good-soft: rgba(52, 211, 153, 0.14);
+  --warn: #fbbf24;
+  --warn-soft: rgba(251, 191, 36, 0.14);
+  --danger: #f87171;
+  --danger-soft: rgba(248, 113, 113, 0.14);
+
+  --chart-mem: #a78bfa;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-card: 0 8px 30px -6px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-float: 0 24px 64px -12px rgba(0, 0, 0, 0.65);
+}
+
+:root[data-theme='dark'][data-palette='graphite'] {
+  --on-accent: #09090b;
+}
+
+:root[data-density='compact'] {
+  --gap: 14px;
+  --card-pad: 16px;
+}
+
+:root[data-effects='enhanced'] {
+  --blur: 28px;
+}
+
+:root[data-effects='low'] {
+  --blur: 0px;
+  --surface: var(--bg-elevated);
+  --surface-strong: var(--bg-elevated);
+}

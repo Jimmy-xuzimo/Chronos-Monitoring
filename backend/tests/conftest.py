@@ -1,7 +1,7 @@
 import os,sys,tempfile
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).parents[1]))
-os.environ['PANEL_DATA']=tempfile.mkdtemp(prefix='zimo-test-')
+os.environ['PANEL_DATA']=tempfile.mkdtemp(prefix='chronos-test-')
 os.environ['PANEL_INITIAL_PASSWORD']='test-password-12345'
 os.environ['PANEL_COOKIE_SECURE']='0'
 

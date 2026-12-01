@@ -25,6 +25,7 @@ def init():
         CREATE TABLE IF NOT EXISTS cache (key TEXT PRIMARY KEY, data TEXT, updated REAL, attempted REAL, error TEXT);
         CREATE TABLE IF NOT EXISTS samples (ts INTEGER PRIMARY KEY, data TEXT);
         CREATE TABLE IF NOT EXISTS news_editions (day TEXT PRIMARY KEY, data TEXT, updated REAL);
+        CREATE TABLE IF NOT EXISTS rustdesk_minutes (ts INTEGER PRIMARY KEY, rx REAL, tx REAL);
         CREATE TABLE IF NOT EXISTS minutes (ts INTEGER PRIMARY KEY, data TEXT);
         CREATE TABLE IF NOT EXISTS node_samples (node TEXT, ts INTEGER, data TEXT, PRIMARY KEY(node,ts));
         CREATE TABLE IF NOT EXISTS node_minutes (node TEXT, ts INTEGER, data TEXT, n INTEGER, PRIMARY KEY(node,ts));
@@ -33,6 +34,10 @@ def init():
         CREATE TABLE IF NOT EXISTS alerts (id INTEGER PRIMARY KEY, key TEXT, title TEXT, detail TEXT, severity TEXT, created REAL, resolved REAL, seen INTEGER DEFAULT 0);
         CREATE UNIQUE INDEX IF NOT EXISTS one_active_alert ON alerts(key) WHERE resolved IS NULL;
         ''')
+        columns = {row['name'] for row in c.execute('PRAGMA table_info(alerts)')}
+        if 'dismissed' not in columns:
+            c.execute('ALTER TABLE alerts ADD COLUMN dismissed INTEGER NOT NULL DEFAULT 0')
+
 
 def cache(key):
     with db() as c:
@@ -62,13 +67,24 @@ def alert(key, title, detail='', active=True, severity='warning'):
 
 def alerts():
     with db() as c:
-        return [dict(r) for r in c.execute('SELECT * FROM alerts ORDER BY resolved IS NULL DESC, created DESC LIMIT 150')]
+        return [dict(r) for r in c.execute('SELECT * FROM alerts WHERE dismissed=0 ORDER BY resolved IS NULL DESC, created DESC LIMIT 150')]
+
+def dismiss_alert(alert_id):
+    with db() as c:
+        c.execute('DELETE FROM alerts WHERE id=? AND resolved IS NOT NULL', (alert_id,))
+        c.execute('UPDATE alerts SET dismissed=1, seen=1 WHERE id=? AND resolved IS NULL', (alert_id,))
+
+def clear_alerts():
+    with db() as c:
+        c.execute('DELETE FROM alerts WHERE resolved IS NOT NULL')
+        c.execute('UPDATE alerts SET dismissed=1, seen=1 WHERE resolved IS NULL')
 
 def cleanup(policy=None):
     now = time.time()
     policy=policy or {}
     with db() as c:
         c.execute('DELETE FROM samples WHERE ts<?', (now-policy.get("raw_days",1)*86400,))
+        c.execute('DELETE FROM rustdesk_minutes WHERE ts<?', (now-7*86400,))
         c.execute('DELETE FROM minutes WHERE ts<?', (now-policy.get("history_days",30)*86400,))
         c.execute('DELETE FROM node_samples WHERE ts<?', (now-policy.get("raw_days",1)*86400,))
         c.execute('DELETE FROM node_minutes WHERE ts<?', (now-policy.get("history_days",30)*86400,))

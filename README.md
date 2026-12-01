@@ -2,11 +2,11 @@
 
 一个把课程、云服务器、NAS、电脑、常用入口和项目动态放在一起的自托管个人工作空间。
 
-[项目介绍](https://jimmy-xuzimo.github.io/Chronos-Monitoring/) · [交互演示](https://jimmy-xuzimo.github.io/Chronos-Monitoring/demo/) · [下载安装包](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.0.0) · [部署指南](docs/deployment.md) · [安全与脱敏](docs/security.md)
+[项目介绍](https://jimmy-xuzimo.github.io/Chronos-Monitoring/) · [交互演示](https://jimmy-xuzimo.github.io/Chronos-Monitoring/demo/) · [公开发行](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.1.0) · [部署指南](docs/deployment.md) · [安全与脱敏](docs/security.md)
 
 ![CHRONOS 新版工作台，全部为虚构演示数据](website/assets/workspace-light.png)
 
-**v4.0.0：新版网页、三类设备和 Android 2.0。** 完整重建信息布局和视觉系统，沿用 React / TypeScript / Vite、Flask、SQLite 与独立后台采集器。公开源码从空配置开始；演示站不连接真实服务器，截图、课程、读数与资讯全部虚构。
+**v4.1.0** 采用最新工作台网页、战术与玻璃外观，以及新的只读设备接入和提醒管理。公开演示用同一版前端与虚构数据。
 
 > A self-hosted personal workspace for ICS calendars, cloud/NAS/desktop metrics, service certificates, GitHub activity, daily news, and bookmarks. Configure your own data after signing in.
 
@@ -23,14 +23,15 @@
 设备 → Agents Hub → Monitoring 后端适配 → Widgets。Agents 可独立运行；Widgets 使用工作台账号，不能直接用 Hub 密码或配对码登录。详情见 [三项目接入与迁移](docs/CHRONOS_ECOSYSTEM.md)。
 
 
-## 这次更新
+## v4.1.0 更新
 
-- **统一的新界面**：十套深浅主题、马卡龙渐变、悬浮玻璃模块、清晰文字与非线性动效；工业废土使用独立的锈橙、石墨和小圆角。
-- **更有效率的首页**：当前或下一门课、三台设备、紧凑入口、证书和动态分出主次。桌面首页十二个入口规整展示；普通页面自然滚动。
-- **日、周、月课表**：默认周视图，支持跨周、跨月、月历选日和课程详情；日历同步失败保留旧内容。
-- **云服务器 / NAS / 电脑**：独立设备身份、采样与历史。网站探测与证书统一放在云服务器下。
-- **Android 2.0**：原生 Kotlin / Compose、QmDeve 液态玻璃、十套主题、矢量入口、三设备、四栏滑动导航与加密登录恢复。
-- **可实际操作的 Pages 演示**：由同一份前端构建，接口由页面内的虚构数据适配器接管；变更只保留在该页面内存中。
+- 新版总览、性能监控、课程和入口。课表支持日、周和月视图。
+- 可在工作台上清理单条提醒或批量清理。取消配置后，外部集成可按需停用。
+- 内置可选的 Chronos Hub 只读适配。也可以在服务端启用本地 RustDesk 遥测。
+- 资讯归档缺失或为空时，最新一期仍可正常同步。天气站不可用时尝试可匹配地点的备用来源，双源失败时保留最近结果。
+- Pages 的交互演示包括工作台、课表、设备、动态、提醒和外观设置。演示编辑只在页面内存中生效。
+
+[发行说明](docs/releases/4.1.0.md) · [互联与升级](docs/CHRONOS_ECOSYSTEM.md)
 
 ## 功能与边界
 
@@ -50,9 +51,9 @@
 
 ### 外观和动效
 
-彩色、薄荷绿、天空蓝、薰衣紫、蜜桃橙、玫瑰粉、冰川青、奶油黄、可可棕、工业废土，共二十种深浅外观。配色入口只显示颜色名称和色块。
+曜石蓝、明日方舟、工业废土、清岚青、极简石墨、暖砂岩和暮光紫提供深浅外观。可跟随系统亮度或手动切换。
 
-玻璃高光集中用于悬浮导航、菜单和卡片边缘；深色文字对比与稳定内容层优先。页面、菜单和控件采用减速过渡，导航指示器平滑移动；主题以 320ms 颜色过渡切换，不再用整屏扩散遮挡内容。尊重系统“减少动态效果”。中文字体自托管，含系统回退。
+玻璃高光集中用于悬浮导航、菜单和卡片边缘；深色文字对比与稳定内容层优先。页面、菜单和控件采用减速过渡，导航指示器平滑移动；主题切换使用颜色与材质过渡。尊重系统“减少动态效果”。中文字体自托管，含系统回退。
 
 按实际内容宽度适配手机、平板和桌面，不锁定主体高度。手机使用四项悬浮导航：总览、课表、入口、更多。设置与动态最多深入一层，不再发布旧版 HTML 页面或中间预览入口。
 
@@ -61,11 +62,11 @@
 | 客户端 | 版本 | 说明 |
 | --- | --- | --- |
 | [Android](clients/android/README.md) | 2.0.0 | Android 8+；完整折射需 Android 13+；登录凭据由 Keystore 加密；业务数据保存在服务器 |
-| [Chronos Agents](https://github.com/Jimmy-xuzimo/Chronos-Agents) | 独立项目 | 新的多端统一采集与 Hub；Windows / macOS 原生窗口、Linux / NAS 网页管理、Android App；通过后端只读适配接入，见 [迁移说明](docs/CHRONOS_ECOSYSTEM.md) |
+| [Chronos Agents](https://github.com/Jimmy-xuzimo/Chronos-Agents) | 独立项目 | 新的多端统一采集与 Hub；Windows / macOS 原生窗口、Linux / NAS 网页管理、Android App；可使用 v4.1.0 内置只读适配，见 [迁移说明](docs/CHRONOS_ECOSYSTEM.md) |
 | [旧 Windows 采集器](clients/windows-agent/README.md) | [1.2.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/windows-agent-v1.2.0) | 保留旧接口兼容；紧凑原生窗口、托盘、暂停、电池控制与 DPAPI 凭据保护 |
 | [旧 NAS / Linux 采样](clients/nas-agent/README.md) | 随 v4 提供 | 保留旧接口兼容；Python 只读采样、主动上报，不控制 NAS |
 
-[完整客户端 v4.0.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.0.0) · [Windows 采集器 1.2.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/windows-agent-v1.2.0)。公开安装包从脱敏源码重新构建，默认地址为 `https://panel.example.com`，首次使用请更换为自己的服务端。没有内置作者账号、日历、设备 Token 或真实监控数据。
+[Android 2.0.0 与旧客户端发行](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.0.0) · [Windows 采集器 1.2.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/windows-agent-v1.2.0)。公开安装包从脱敏源码重新构建，默认地址为 `https://panel.example.com`，首次使用请更换为自己的服务端。没有内置作者账号、日历、设备 Token 或真实监控数据。
 
 Android 的主题与光影偏好保存在设备；订阅、入口、服务、天气地点、保留期限等业务配置保存在服务器。Windows 采集器 1.2.0 独立更新：固定彩色、无滚动和主题切换；复用 HTTP 连接，暂停时停止采样，进程明细每分钟更新。原加密配置兼容。界面、数据边界和实测范围见 [采集器说明](clients/windows-agent/README.md)。
 

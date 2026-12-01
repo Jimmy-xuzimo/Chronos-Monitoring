@@ -24,6 +24,11 @@
   if(p==='/api/session')body={authenticated:true,csrf:'public-demo-only',username:'demo'};
   else if(p==='/api/overview')body=overview();
   else if(p==='/api/config'){if(method==='PUT'){const patch=JSON.parse(options.body||'{}');if('github_token'in patch)delete patch.github_token;config={...config,...patch};}body=config;}
+  else if(p==='/api/rustdesk')body={snapshot:source({running:true,health:'healthy',image:'示例版本',online_since:now-43200,warnings:[],metrics:null,data:{registered:0,managed:0,paired:0,online:null,devices:[],devices_truncated:false,sessions:[],transfers:[]}}),points:[],start:now-86400,end:now};
+  else if(p==='/api/services')body=services;
+  else if(p.startsWith('/api/services/')&&p.endsWith('/history'))body={events:[],points:[]};
+  else if(p==='/api/alerts')body={items:[],unread:0};
+  else if(p==='/api/alerts/clear'||p.startsWith('/api/alerts/'))body={ok:true};
   else if(p==='/api/nodes')body={items:nodes};
   else if(p==='/api/stats')body=stats(url.searchParams.get('node'));
   else if(p==='/api/history')body={points:Array.from({length:144},(_,i)=>({ts:now-86400+i*600,cpu:18+Math.sin(i/6)*6,mem:49+Math.cos(i/16)*4,rx:18000+Math.sin(i/8)*10000,tx:8000,disk:34,read:2048,write:4096}))};
@@ -38,5 +43,5 @@
   return new Response(JSON.stringify(body),{status,headers:{'Content-Type':'application/json'}});
  };
  const query=new URLSearchParams(location.search),theme=query.get('theme'),mode=query.get('mode');
- if(theme||mode){try{localStorage.setItem('workspace-v3-appearance',JSON.stringify({themeId:theme||'macaron',mode:mode==='dark'?'dark':'light',density:'compact',effects:'standard'}));}catch{}}
+ if(theme||mode){try{localStorage.setItem('chronos-studio-v4-ark-appearance',JSON.stringify({themeId:theme||'slate',mode:mode==='dark'?'dark':'light',density:'compact',effects:'standard'}));}catch{}}
 })();

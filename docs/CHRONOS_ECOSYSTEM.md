@@ -1,12 +1,18 @@
 # Chronos 系列：选择、连接与迁移
 
-三个独立的开源项目，沿用统一的马卡龙渐变、悬浮玻璃、矢量图形与明暗设计。它们分别部署、按需组合，不要求全部安装。
+三个项目采用相同的玻璃材质、工作台蓝与战术外观。采集、工作台与桌面展示可单独部署。
 
 | 项目 | 负责什么 | 产品网页 | 源码 | 开始使用 |
 | --- | --- | --- | --- | --- |
 | **Monitoring** | 自托管个人工作台；课表、设备、网站证书、入口、GitHub 与资讯 | [介绍与演示](https://jimmy-xuzimo.github.io/Chronos-Monitoring/) | [仓库](https://github.com/Jimmy-xuzimo/Chronos-Monitoring) | [部署指南](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/blob/main/docs/deployment.md) |
 | **Widgets** | Windows 桌面展示端；读取工作台信息，自由排布组件 | [产品介绍](https://jimmy-xuzimo.github.io/Chronos-Widgets/) | [仓库](https://github.com/Jimmy-xuzimo/Chronos-Widgets) | [安装与连接](https://github.com/Jimmy-xuzimo/Chronos-Widgets/blob/main/docs/GETTING_STARTED.md) |
 | **Agents** | 跨平台设备采集与独立 Hub；认证上报、权限与历史 | [产品介绍](https://jimmy-xuzimo.github.io/Chronos-Agents/) | [仓库](https://github.com/Jimmy-xuzimo/Chronos-Agents) | [部署与配对](https://github.com/Jimmy-xuzimo/Chronos-Agents/blob/main/docs/DEPLOYMENT.md) |
+
+## 配套版本
+
+- [Monitoring v4.1.0](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/releases/tag/v4.1.0)：新版工作台与内置 Hub 只读适配。
+- [Widgets v1.3.1](https://github.com/Jimmy-xuzimo/Chronos-Widgets/releases/tag/v1.3.1)：Windows 11 x64 组件、滚动列表及三设备布局。
+- [Agents v1.0.2](https://github.com/Jimmy-xuzimo/Chronos-Agents/releases/tag/v1.0.2)：设备采集、原生 Windows 控制和 Hub 管理。
 
 ## 哪些需要安装
 
@@ -27,7 +33,7 @@ flowchart LR
 
 Hub 不承载课表、资讯和网站探测；这些由工作台提供。服务器本机监控也可以继续使用 Monitoring 原有采集进程。
 
-接入 Monitoring 需要按 [适配器说明](https://github.com/Jimmy-xuzimo/Chronos-Agents/blob/main/adapters/chronos-monitoring/README.md) 安装并配置后端适配层。将只读凭据保存在服务器，显式映射 Hub 设备 ID；不要把它写入网页、Widgets 或公开仓库。保留工作台原节点 ID，才能延续现有入口及历史查询。
+Monitoring v4.1.0 已内置适配器。旧版可按 [适配器说明](https://github.com/Jimmy-xuzimo/Chronos-Agents/blob/main/adapters/chronos-monitoring/README.md) 安装后端适配层。本版的配置格式见 [集成文档](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/blob/main/docs/integrations.md)。将只读凭据保存在服务器，显式映射 Hub 设备 ID；不要把它写入网页、Widgets 或公开仓库。保留工作台原节点 ID，才能延续现有入口及历史查询。
 
 ## 账号和凭据不混用
 
@@ -58,8 +64,3 @@ Monitoring 仓库中的 Windows 1.2.0 和 Python NAS / Linux 采样器保留用�
 - Windows / macOS / Android 的实机范围，以各项目验证文档为准；不能用构建成功代替硬件实测。
 
 [Monitoring 验证记录](https://github.com/Jimmy-xuzimo/Chronos-Monitoring/blob/main/docs/VALIDATION.md) · [Widgets 验证记录](https://github.com/Jimmy-xuzimo/Chronos-Widgets/blob/main/docs/VALIDATION.md) · [Agents 验证记录](https://github.com/Jimmy-xuzimo/Chronos-Agents/blob/main/docs/VALIDATION.md)
-
-
-## 桌面配套更新
-
-[Widgets 1.2.0：自适应与图标避让](https://github.com/Jimmy-xuzimo/Chronos-Widgets/blob/main/docs/ADAPTIVE_DESKTOP.md) · [Windows Agent 1.0.1：统一外观与启动目录](https://github.com/Jimmy-xuzimo/Chronos-Agents/blob/main/docs/releases/windows-1.0.1.md)。两款采用相同桌面设计参数，仍分别负责展示与采集。

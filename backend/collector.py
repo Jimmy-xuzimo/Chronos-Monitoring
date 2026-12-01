@@ -29,6 +29,9 @@ def main():
     for sig in (signal.SIGINT,signal.SIGTERM):signal.signal(sig,lambda *_:stop.set())
     monitor=Monitor();pool=concurrent.futures.ThreadPoolExecutor(max_workers=4)
     jobs={'calendars':(900,calendars),'services':(600,services),'github':(900,github),'network':(300,network),'weather':(600,weather)}
+    if os.name != 'nt' and os.environ.get('PANEL_RUSTDESK_CONTAINER'):
+        from rustdesk_telemetry import RustDeskTelemetry
+        jobs['rustdesk'] = (15, RustDeskTelemetry().collect)
     due={k:0 for k in jobs};futures={};last_sample=0;last_clean=0;signature=None;fingerprints={}
     try:
         while not stop.is_set():

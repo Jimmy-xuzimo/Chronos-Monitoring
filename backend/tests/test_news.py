@@ -5,6 +5,7 @@ from store import cache,db
 from settings import load
 from app import app
 from scheduling import daily_slot
+from net import SourceError
 
 def test_news_editions_and_categories():
     day=daily_slot().date();today=day.isoformat();yesterday=(day-dt.timedelta(days=1)).isoformat()
@@ -20,3 +21,25 @@ def test_news_editions_and_categories():
         response=client.get('/api/news?date='+yesterday)
         assert response.status_code==200 and response.json['data']['date']==yesterday
         assert client.get('/api/news?date=1900-01-01').status_code==404
+
+def test_unavailable_archive_keeps_valid_current_edition():
+    day=daily_slot().date()
+    today=day.isoformat()
+    empty=(day-dt.timedelta(days=7)).isoformat()
+    missing=(day-dt.timedelta(days=8)).isoformat()
+
+    def fetch(url):
+        if url.endswith('index.json'):return {'dates':[today,empty,missing]},{}
+        if url.endswith(empty+'.json'):return {'categories':[]},{}
+        if url.endswith(missing+'.json'):raise SourceError('数据源返回 HTTP 404')
+        return {'categories':[{'name':'示例','items':[
+            {'title':'示例头条','url':'https://example.com/current'},
+            {'title':'  ','url':'https://example.com/untitled'},
+        ]}]},{}
+
+    with patch('integrations.get_json',side_effect=fetch):
+        news(load())
+    latest=cache('news')['data']
+    assert latest['dates'][0]==today
+    assert empty not in latest['dates'] and missing not in latest['dates']
+    assert [item['title'] for item in latest['items']]==['示例头条']

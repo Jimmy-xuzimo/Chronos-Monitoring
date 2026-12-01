@@ -120,10 +120,11 @@ def news(cfg):
         put_cache('news',{'items':[],'dates':[],'date':None,'disabled':True});return
     base=cfg['news_url'].rstrip('/')+'/data/'
     index,_=get_json(urljoin(base,'index.json'))
-    dates=sorted({d for d in index.get('dates',[]) if re.fullmatch(r'\d{4}-\d{2}-\d{2}',d)},reverse=True)
+    dates=sorted({d for d in index.get('dates',[]) if isinstance(d,str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',d)},reverse=True)
     if not dates:raise SourceError('资讯索引没有有效日期')
     cutoff=(dt.datetime.now(ZoneInfo('Asia/Shanghai')).date()-dt.timedelta(days=cfg.get('retention',{}).get('news_days',90))).isoformat()
     dates=[d for d in dates if d>=cutoff][:366]
+    if not dates:raise SourceError('资讯索引没有保留期限内的日期')
     def edition(day):
         with db() as c:old=c.execute('SELECT data FROM news_editions WHERE day=?',(day,)).fetchone()
         if old and day!=dates[0] and json.loads(old['data']).get('parser_version',0)>=2:return
@@ -131,16 +132,23 @@ def news(cfg):
         items=[];seen=set()
         for cat in payload.get('categories',[]):
             for item in cat.get('items',[]):
-                url=item.get('url','');u=urlsplit(url)
+                title=item.get('title');url=item.get('url')
+                if not isinstance(title,str) or not title.strip() or not isinstance(url,str):continue
+                u=urlsplit(url)
                 key=(cat.get('name',cat.get('id','其他')),url)
                 if u.scheme not in ('https','http') or not u.hostname or u.username or key in seen:continue
-                seen.add(key);items.append({'title':str(item.get('title',''))[:300],'url':url,'source':str(item.get('source') or u.hostname),'published':item.get('time'),'category':cat.get('name',cat.get('id','其他'))})
-        if not items:raise SourceError('资讯条目为空，保留上次结果')
+                seen.add(key);items.append({'title':title.strip()[:300],'url':url,'source':str(item.get('source') or u.hostname),'published':item.get('time'),'category':cat.get('name',cat.get('id','其他'))})
+        if not items:
+            if day!=dates[0]:return
+            raise SourceError('最新一期资讯尚无有效条目，保留上次结果')
         data={'parser_version':2,'items':items[:300],'date':day,'source':cfg['news_url'],'generated_at':payload.get('generated_at')}
         with db() as c:c.execute('INSERT OR REPLACE INTO news_editions VALUES(?,?,?)',(day,json.dumps(data,ensure_ascii=False),time.time()))
     edition(dates[0])
-    # Backfill archives with bounded parallelism. Existing historical editions are immutable snapshots.
-    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(edition,dates[1:]))
+    # The newest issue determines source health. Retry missing archived editions on the next sync.
+    def backfill(day):
+        try:edition(day)
+        except (OSError,ValueError,SourceError):return
+    with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:list(pool.map(backfill,dates[1:]))
     with db() as c:
         rows=c.execute('SELECT day,data FROM news_editions ORDER BY day DESC').fetchall()
     latest=json.loads(rows[0]['data']);latest['dates']=[r['day'] for r in rows];latest['schedule']='每天 07:30 · 上海时间'
@@ -153,7 +161,7 @@ def run_source(name,fn,cfg):
     try:
         fn(cfg);alert('source:'+name,'',active=False)
     except Exception as e:
-        error=clean_error(e);put_cache(name,error=error);alert('source:'+name,{'github':'GitHub','news':'AI 资讯'}.get(name,name)+'同步失败',error)
+        error=clean_error(e);put_cache(name,error=error);alert('source:'+name,{'github':'GitHub','news':'AI 资讯','weather':'天气'}.get(name,name)+'同步失败',error)
 
 def network(cfg):
     import ipaddress

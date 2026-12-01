@@ -1,0 +1,408 @@
+/* ==========================================================================
+   Industrial Wasteland / Weathered Iron Bunker Theme
+   Scoped strictly to :root[data-palette='wasteland']
+   ========================================================================== */
+
+:root[data-palette='wasteland'] {
+  --bg: #cfc8b8;
+  --bg-elevated: #e5dfd1;
+  --surface: #e5dfd1;
+  --surface-strong: #ece7da;
+  --surface-inset: #d8d0bf;
+  --surface-hover: #cec5b2;
+
+  --text: #221f1a;
+  --text-secondary: #474137;
+  --text-muted: #665e51;
+
+  --border: #9c927f;
+  --border-strong: #6e6555;
+  --edge: rgba(255, 250, 240, 0.55);
+
+  --on-accent: #fffaf2;
+
+  --good: #3c6642;
+  --good-soft: #cfdccc;
+  --warn: #8c560b;
+  --warn-soft: #eadab8;
+  --danger: #9c2b1e;
+  --danger-soft: #e6cbc6;
+
+  --chart-cpu: #b84918;
+  --chart-mem: #4e6b48;
+
+  --radius-sm: 3px;
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
+  --blur: 0px;
+
+  --shadow-sm: 2px 2px 0 rgba(48, 40, 29, 0.22);
+  --shadow-card: 3px 3px 0 rgba(48, 40, 29, 0.20);
+  --shadow-float: 6px 6px 0 rgba(36, 30, 22, 0.34);
+
+  --wl-grid: rgba(58, 49, 36, 0.08);
+  --wl-rivet: rgba(74, 65, 52, 0.55);
+  --wl-hazard: repeating-linear-gradient(
+    -45deg,
+    #b84918 0 8px,
+    #2e2922 8px 16px
+  );
+}
+
+:root[data-palette='wasteland'][data-theme='dark'] {
+  --bg: #141311;
+  --bg-elevated: #1d1b18;
+  --surface: #1d1b18;
+  --surface-strong: #24211d;
+  --surface-inset: #161411;
+  --surface-hover: #2b2722;
+
+  --text: #ede6d8;
+  --text-secondary: #c7beae;
+  --text-muted: #938a7b;
+
+  --border: #3d372e;
+  --border-strong: #5c5346;
+  --edge: rgba(255, 236, 209, 0.06);
+
+  --on-accent: #141311;
+
+  --good: #7ec296;
+  --good-soft: rgba(110, 174, 132, 0.16);
+  --warn: #eab349;
+  --warn-soft: rgba(234, 179, 73, 0.16);
+  --danger: #f06e5b;
+  --danger-soft: rgba(235, 92, 72, 0.18);
+
+  --chart-cpu: #f08245;
+  --chart-mem: #73b38c;
+
+  --shadow-sm: 2px 2px 0 rgba(0, 0, 0, 0.55);
+  --shadow-card: 3px 3px 0 rgba(0, 0, 0, 0.52);
+  --shadow-float: 6px 6px 0 rgba(0, 0, 0, 0.72);
+
+  --wl-grid: rgba(237, 230, 216, 0.045);
+  --wl-rivet: rgba(168, 155, 134, 0.45);
+  --wl-hazard: repeating-linear-gradient(
+    -45deg,
+    #e06424 0 8px,
+    #191714 8px 16px
+  );
+}
+
+/* Weathered Mesh / Bunker Steel Grate Canvas */
+:root[data-palette='wasteland'] .cs-backdrop {
+  background:
+    radial-gradient(circle at 1px 1px, var(--wl-grid) 1px, transparent 0),
+    linear-gradient(var(--wl-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--wl-grid) 1px, transparent 1px),
+    var(--bg);
+  background-size: 14px 14px, 42px 42px, 42px 42px, auto;
+}
+
+/* Riveted Heavy Steel Cards */
+:root[data-palette='wasteland'] .cs-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-strong);
+  border-top: 2px solid var(--accent-strong);
+  box-shadow: inset 0 1px 0 var(--edge), var(--shadow-card);
+  background:
+    radial-gradient(circle 2px at 10px 10px, var(--wl-rivet) 99%, transparent 100%),
+    radial-gradient(circle 2px at calc(100% - 10px) 10px, var(--wl-rivet) 99%, transparent 100%),
+    radial-gradient(circle 2px at 10px calc(100% - 10px), var(--wl-rivet) 99%, transparent 100%),
+    radial-gradient(circle 2px at calc(100% - 10px) calc(100% - 10px), var(--wl-rivet) 99%, transparent 100%),
+    var(--surface);
+}
+
+:root[data-palette='wasteland'] .cs-card-head {
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--border);
+}
+
+:root[data-palette='wasteland'] .cs-card-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 3px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border-strong);
+  color: var(--accent);
+}
+
+:root[data-palette='wasteland'] .cs-card-title h2 {
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+/* Sidebar & Topbar Bunker Bulkhead */
+:root[data-palette='wasteland'] .cs-sidebar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bg-elevated);
+  border-right: 2px solid var(--border-strong);
+}
+
+:root[data-palette='wasteland'] .cs-topbar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bg-elevated);
+  border-bottom: 2px solid var(--border-strong);
+}
+
+:root[data-palette='wasteland'] .cs-brand-mark,
+:root[data-palette='wasteland'] .cs-mobile-brand {
+  border-radius: 3px;
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  border: 1px solid var(--border-strong);
+  box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.28);
+}
+
+:root[data-palette='wasteland'] .cs-brand-text small,
+:root[data-palette='wasteland'] .cs-nav-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+:root[data-palette='wasteland'] .cs-nav-item {
+  border-radius: 3px;
+  border: 1px solid transparent;
+}
+
+:root[data-palette='wasteland'] .cs-nav-item:hover {
+  background: var(--surface-inset);
+  border-color: var(--border);
+}
+
+:root[data-palette='wasteland'] .cs-nav-item.active {
+  background: var(--surface-inset);
+  color: var(--accent);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--accent-strong);
+  font-weight: 700;
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-palette='wasteland'] .cs-avatar {
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-inset);
+  font-family: var(--font-mono);
+}
+
+/* Hero Command Plate with Industrial Hazard Strip */
+:root[data-palette='wasteland'] .cs-hero-bar {
+  padding: 22px 26px 26px;
+  border-top: 3px solid var(--accent-strong);
+}
+
+:root[data-palette='wasteland'] .cs-hero-bar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 6px;
+  background: var(--wl-hazard);
+  opacity: 0.82;
+  pointer-events: none;
+}
+
+:root[data-palette='wasteland'] .cs-hero-clock strong,
+:root[data-palette='wasteland'] .cs-kpi-val,
+:root[data-palette='wasteland'] .cs-node-stats strong,
+:root[data-palette='wasteland'] .cs-mini-stat strong {
+  font-family: var(--font-mono);
+}
+
+/* Mechanical Push-Buttons */
+:root[data-palette='wasteland'] .cs-btn {
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-inset);
+  color: var(--text);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-palette='wasteland'] .cs-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  border-color: var(--accent-strong);
+  color: var(--accent);
+  background: var(--surface-strong);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+:root[data-palette='wasteland'] .cs-btn:active:not(:disabled) {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 rgba(0, 0, 0, 0.25);
+}
+
+:root[data-palette='wasteland'] .cs-btn-primary {
+  background: var(--accent-strong);
+  border-color: color-mix(in srgb, var(--accent-strong) 70%, #000);
+  color: var(--on-accent);
+}
+
+:root[data-palette='wasteland'] .cs-btn-primary:hover:not(:disabled) {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: color-mix(in srgb, var(--accent-strong) 70%, #000);
+}
+
+:root[data-palette='wasteland'] .cs-icon-btn {
+  border-radius: 3px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+}
+
+:root[data-palette='wasteland'] .cs-icon-btn:hover:not(:disabled) {
+  border-color: var(--accent-strong);
+  color: var(--accent);
+}
+
+/* Stamped Pills, Tabs & Node Switcher */
+:root[data-palette='wasteland'] .cs-pill,
+:root[data-palette='wasteland'] .cs-count-badge {
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  border: 1px solid var(--border);
+}
+
+:root[data-palette='wasteland'] .cs-pill-dot {
+  border-radius: 1px;
+}
+
+:root[data-palette='wasteland'] .cs-tabs {
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-inset);
+}
+
+:root[data-palette='wasteland'] .cs-tabs button {
+  border-radius: 2px;
+}
+
+:root[data-palette='wasteland'] .cs-tabs button.active,
+:root[data-palette='wasteland'] .cs-tabs button[aria-pressed='true'] {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+:root[data-palette='wasteland'] .cs-node-tab {
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+:root[data-palette='wasteland'] .cs-node-tab.active {
+  background: var(--accent-soft);
+  border-color: var(--accent-strong);
+  border-left: 4px solid var(--accent-strong);
+  box-shadow: var(--shadow-card);
+}
+
+/* Inputs, Meters, Sub-cards, Tables */
+:root[data-palette='wasteland'] .cs-input,
+:root[data-palette='wasteland'] .cs-select,
+:root[data-palette='wasteland'] .cs-search {
+  border-radius: 3px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-strong);
+}
+
+:root[data-palette='wasteland'] .cs-mini-stat,
+:root[data-palette='wasteland'] .cs-kv-box,
+:root[data-palette='wasteland'] .cs-node-row,
+:root[data-palette='wasteland'] .cs-list-row,
+:root[data-palette='wasteland'] .cs-entry-tile,
+:root[data-palette='wasteland'] .cs-article-card,
+:root[data-palette='wasteland'] .cs-timeline-item,
+:root[data-palette='wasteland'] .cs-cal-col,
+:root[data-palette='wasteland'] .cs-cal-cell,
+:root[data-palette='wasteland'] .cs-cal-course,
+:root[data-palette='wasteland'] .cs-core-cell,
+:root[data-palette='wasteland'] .cs-port-row,
+:root[data-palette='wasteland'] .cs-endpoint-row,
+:root[data-palette='wasteland'] .cs-settings-row,
+:root[data-palette='wasteland'] .cs-theme-card,
+:root[data-palette='wasteland'] .cs-banner,
+:root[data-palette='wasteland'] .cs-empty,
+:root[data-palette='wasteland'] .cs-weather-pill,
+:root[data-palette='wasteland'] .cs-entry-icon {
+  border-radius: 3px;
+}
+
+:root[data-palette='wasteland'] .cs-meter,
+:root[data-palette='wasteland'] .cs-meter-fill {
+  border-radius: 1px;
+}
+
+:root[data-palette='wasteland'] .cs-table th {
+  font-family: var(--font-mono);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+:root[data-palette='wasteland'] .cs-table th:first-child,
+:root[data-palette='wasteland'] .cs-table th:last-child {
+  border-radius: 0;
+}
+
+/* Modal, Login & Mobile Dock */
+:root[data-palette='wasteland'] .cs-modal {
+  border-radius: 4px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 2px solid var(--border-strong);
+  border-top: 4px solid var(--accent-strong);
+  box-shadow: var(--shadow-float);
+}
+
+:root[data-palette='wasteland'] .cs-login-card {
+  border-radius: 4px;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+}
+
+:root[data-palette='wasteland'] .cs-login-aside {
+  background:
+    radial-gradient(circle at 1px 1px, rgba(255, 236, 209, 0.06) 1px, transparent 0),
+    linear-gradient(155deg, #1b1814 0%, #26211b 100%);
+  background-size: 16px 16px, auto;
+  border-right: 4px solid var(--accent-strong);
+}
+
+:root[data-palette='wasteland'] .cs-login-chips span {
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  background: rgba(224, 100, 36, 0.16);
+  border-color: rgba(240, 130, 69, 0.4);
+  color: #f4a26e;
+}
+
+:root[data-palette='wasteland'] .cs-mobile-dock {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: 0;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bg-elevated);
+  border: 0;
+  border-top: 2px solid var(--border-strong);
+}
+
+:root[data-palette='wasteland'] .cs-mobile-dock button {
+  border-radius: 3px;
+}
+
+:root[data-palette='wasteland'] .cs-mobile-dock button.active {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+}

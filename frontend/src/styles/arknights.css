@@ -1,0 +1,500 @@
+/* ==========================================================================
+   Arknights / Endfield Tactical Industrial Terminal Theme
+   Scoped strictly to :root[data-palette='arknights']
+   ========================================================================== */
+
+:root[data-palette='arknights'] {
+  --bg: #d4d9df;
+  --bg-elevated: #eceff2;
+  --surface: #eceff2;
+  --surface-strong: #f2f4f7;
+  --surface-inset: #e1e5ea;
+  --surface-hover: #d8dee6;
+
+  --text: #1c2229;
+  --text-secondary: #3c4652;
+  --text-muted: #5c6673;
+
+  --border: #adb6c2;
+  --border-strong: #8792a0;
+  --edge: rgba(255, 255, 255, 0.7);
+
+  --on-accent: #181c22;
+
+  --good: #1b6e4b;
+  --good-soft: #d7ebe2;
+  --warn: #8c5c00;
+  --warn-soft: #f2e4bd;
+  --danger: #a62b2b;
+  --danger-soft: #ecd6d6;
+
+  --chart-cpu: #b8840a;
+  --chart-mem: #2b5f89;
+
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 2px;
+  --radius-xl: 3px;
+  --blur: 0px;
+
+  --shadow-sm: none;
+  --shadow-card: 0 1px 0 rgba(20, 26, 33, 0.08);
+  --shadow-float: 0 14px 36px rgba(15, 20, 28, 0.24);
+
+  --ark-grid: rgba(30, 41, 59, 0.065);
+  --ark-chamfer-line: #8d97a5;
+  --ark-stripe: repeating-linear-gradient(
+    -45deg,
+    rgba(184, 132, 10, 0.28) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+:root[data-palette='arknights'][data-theme='dark'] {
+  --bg: #101216;
+  --bg-elevated: #181b21;
+  --surface: #181b21;
+  --surface-strong: #1e222a;
+  --surface-inset: #13161b;
+  --surface-hover: #242933;
+
+  --text: #eef1f5;
+  --text-secondary: #c1c8d2;
+  --text-muted: #848e9c;
+
+  --border: #2e343f;
+  --border-strong: #454f5e;
+  --edge: rgba(255, 255, 255, 0.05);
+
+  --on-accent: #101216;
+
+  --good: #34d399;
+  --good-soft: rgba(16, 185, 129, 0.14);
+  --warn: #facc15;
+  --warn-soft: rgba(234, 179, 8, 0.15);
+  --danger: #f87171;
+  --danger-soft: rgba(239, 68, 68, 0.16);
+
+  --chart-cpu: #facc15;
+  --chart-mem: #38bdf8;
+
+  --shadow-card: 0 1px 0 rgba(0, 0, 0, 0.45);
+  --shadow-float: 0 20px 54px rgba(0, 0, 0, 0.72);
+
+  --ark-grid: rgba(255, 255, 255, 0.035);
+  --ark-chamfer-line: #495362;
+  --ark-stripe: repeating-linear-gradient(
+    -45deg,
+    rgba(234, 179, 8, 0.26) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* Blueprint Grid Backdrop */
+:root[data-palette='arknights'] .cs-backdrop {
+  background:
+    linear-gradient(var(--ark-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--ark-grid) 1px, transparent 1px),
+    var(--bg);
+  background-size: 28px 28px;
+}
+
+/* Matte Tactical Panels with 45-degree Chamfered Corner */
+:root[data-palette='arknights'] .cs-card {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  box-shadow: inset 0 1px 0 var(--edge), var(--shadow-card);
+  clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+}
+
+:root[data-palette='arknights'] .cs-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 15px;
+  height: 15px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom left,
+    transparent 45%,
+    var(--ark-chamfer-line) 46%,
+    var(--ark-chamfer-line) 55%,
+    transparent 56%
+  );
+}
+
+/* Square Tactical Bullet & Header Rule (matching ■ 1号枪·枪架位置) */
+:root[data-palette='arknights'] .cs-card-head {
+  padding-bottom: 11px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+:root[data-palette='arknights'] .cs-card-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 2px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+:root[data-palette='arknights'] .cs-card-title h2 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+:root[data-palette='arknights'] .cs-card-title h2::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: var(--accent-strong);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Sidebar & Topbar Industrial Frame */
+:root[data-palette='arknights'] .cs-sidebar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bg-elevated);
+  border-right: 1px solid var(--border-strong);
+}
+
+:root[data-palette='arknights'] .cs-topbar {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bg-elevated);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+:root[data-palette='arknights'] .cs-brand-mark,
+:root[data-palette='arknights'] .cs-mobile-brand {
+  border-radius: 2px;
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+:root[data-palette='arknights'] .cs-brand-text small {
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+}
+
+:root[data-palette='arknights'] .cs-nav-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.09em;
+}
+
+:root[data-palette='arknights'] .cs-nav-item {
+  border-radius: 2px;
+  border: 1px solid transparent;
+  min-height: 38px;
+}
+
+:root[data-palette='arknights'] .cs-nav-item:hover {
+  border-color: var(--border);
+  background: var(--surface-inset);
+}
+
+:root[data-palette='arknights'] .cs-nav-item.active {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  border-color: var(--accent-strong);
+  font-weight: 700;
+}
+
+:root[data-palette='arknights'] .cs-nav-item.active .cs-nav-badge {
+  background: rgba(16, 18, 22, 0.18);
+  color: var(--on-accent);
+}
+
+:root[data-palette='arknights'] .cs-avatar {
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-inset);
+  color: var(--text);
+  font-family: var(--font-mono);
+}
+
+/* Hero Tactical Command Banner */
+:root[data-palette='arknights'] .cs-hero-bar {
+  background: var(--surface);
+  border-top: 3px solid var(--accent-strong);
+  padding: 20px 24px;
+}
+
+:root[data-palette='arknights'] .cs-hero-bar::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 14px;
+  bottom: 0;
+  height: 4px;
+  background: var(--ark-stripe);
+  pointer-events: none;
+}
+
+:root[data-palette='arknights'] .cs-hero-clock strong,
+:root[data-palette='arknights'] .cs-kpi-val,
+:root[data-palette='arknights'] .cs-node-stats strong,
+:root[data-palette='arknights'] .cs-mini-stat strong {
+  font-family: var(--font-mono);
+}
+
+:root[data-palette='arknights'] .cs-weather-pill {
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+}
+
+/* Crisp Rectangular Buttons, Tabs, Pills & Badges */
+:root[data-palette='arknights'] .cs-btn {
+  border-radius: 2px;
+  min-height: 36px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface-inset);
+  color: var(--text);
+  box-shadow: none;
+}
+
+:root[data-palette='arknights'] .cs-btn:hover:not(:disabled) {
+  transform: none;
+  border-color: var(--text);
+  color: var(--text);
+  background: var(--surface-hover);
+}
+
+:root[data-palette='arknights'] .cs-btn-primary {
+  background: var(--accent-strong);
+  border-color: color-mix(in srgb, var(--accent-strong) 78%, #000);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+:root[data-palette='arknights'] .cs-btn-primary:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent-strong) 88%, #fff);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+:root[data-palette='arknights'] .cs-icon-btn {
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: var(--surface-inset);
+}
+
+:root[data-palette='arknights'] .cs-icon-btn:hover:not(:disabled) {
+  border-color: var(--accent-strong);
+  color: var(--accent);
+}
+
+:root[data-palette='arknights'] .cs-pill,
+:root[data-palette='arknights'] .cs-count-badge {
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+}
+
+:root[data-palette='arknights'] .cs-pill.good {
+  border-color: color-mix(in srgb, var(--good) 45%, transparent);
+}
+
+:root[data-palette='arknights'] .cs-pill.warn {
+  border-color: color-mix(in srgb, var(--warn) 45%, transparent);
+}
+
+:root[data-palette='arknights'] .cs-pill.danger {
+  border-color: color-mix(in srgb, var(--danger) 45%, transparent);
+}
+
+:root[data-palette='arknights'] .cs-pill.accent {
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+}
+
+:root[data-palette='arknights'] .cs-pill-dot {
+  border-radius: 1px;
+  width: 6px;
+  height: 6px;
+}
+
+/* Segmented Tabs & Selected Node Tabs (Exact match to 1号枪 amber tab!) */
+:root[data-palette='arknights'] .cs-tabs {
+  border-radius: 2px;
+  padding: 3px;
+  background: var(--surface-inset);
+  border: 1px solid var(--border);
+}
+
+:root[data-palette='arknights'] .cs-tabs button {
+  border-radius: 2px;
+  font-size: 12.5px;
+}
+
+:root[data-palette='arknights'] .cs-tabs button.active,
+:root[data-palette='arknights'] .cs-tabs button[aria-pressed='true'] {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+:root[data-palette='arknights'] .cs-node-tab {
+  border-radius: 2px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+}
+
+:root[data-palette='arknights'] .cs-node-tab.active {
+  background: var(--accent-strong);
+  border-color: var(--accent-strong);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+
+:root[data-palette='arknights'] .cs-node-tab.active small {
+  color: color-mix(in srgb, var(--on-accent) 78%, transparent) !important;
+}
+
+:root[data-palette='arknights'] .cs-node-tab.active .cs-card-icon {
+  background: rgba(16, 18, 22, 0.14);
+  border-color: rgba(16, 18, 22, 0.25);
+  color: var(--on-accent);
+}
+
+:root[data-palette='arknights'] .cs-node-tab.active .cs-pill {
+  background: #14171d;
+  color: #34d399;
+  border-color: #14171d;
+}
+
+:root[data-palette='arknights'] .cs-node-tab.active .cs-pill.warn {
+  color: #facc15;
+}
+
+/* Sub-modules, Inputs, Tables, Meters */
+:root[data-palette='arknights'] .cs-input,
+:root[data-palette='arknights'] .cs-select,
+:root[data-palette='arknights'] .cs-search {
+  border-radius: 2px;
+  background: var(--surface-strong);
+  border: 1px solid var(--border-strong);
+}
+
+:root[data-palette='arknights'] .cs-mini-stat,
+:root[data-palette='arknights'] .cs-kv-box,
+:root[data-palette='arknights'] .cs-node-row,
+:root[data-palette='arknights'] .cs-list-row,
+:root[data-palette='arknights'] .cs-entry-tile,
+:root[data-palette='arknights'] .cs-article-card,
+:root[data-palette='arknights'] .cs-timeline-item,
+:root[data-palette='arknights'] .cs-cal-col,
+:root[data-palette='arknights'] .cs-cal-cell,
+:root[data-palette='arknights'] .cs-cal-course,
+:root[data-palette='arknights'] .cs-core-cell,
+:root[data-palette='arknights'] .cs-port-row,
+:root[data-palette='arknights'] .cs-endpoint-row,
+:root[data-palette='arknights'] .cs-settings-row,
+:root[data-palette='arknights'] .cs-theme-card,
+:root[data-palette='arknights'] .cs-banner,
+:root[data-palette='arknights'] .cs-empty {
+  border-radius: 2px;
+}
+
+:root[data-palette='arknights'] .cs-entry-icon {
+  border-radius: 2px;
+  border: 1px solid var(--border);
+}
+
+:root[data-palette='arknights'] .cs-entry-tile:hover,
+:root[data-palette='arknights'] .cs-article-card:hover,
+:root[data-palette='arknights'] .cs-node-row:hover {
+  transform: none;
+  border-color: var(--accent-strong);
+}
+
+:root[data-palette='arknights'] .cs-meter,
+:root[data-palette='arknights'] .cs-meter-fill {
+  border-radius: 1px;
+}
+
+:root[data-palette='arknights'] .cs-table th:first-child,
+:root[data-palette='arknights'] .cs-table th:last-child {
+  border-radius: 0;
+}
+
+:root[data-palette='arknights'] .cs-table th {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
+}
+
+/* Modal & Login & Mobile Dock */
+:root[data-palette='arknights'] .cs-modal {
+  border-radius: 2px;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent-strong);
+}
+
+:root[data-palette='arknights'] .cs-login-card {
+  border-radius: 2px;
+  border: 1px solid var(--border-strong);
+}
+
+:root[data-palette='arknights'] .cs-login-aside {
+  background:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(155deg, #16191f 0%, #1e232c 100%);
+  background-size: 24px 24px, 24px 24px, auto;
+  border-right: 3px solid var(--accent-strong);
+}
+
+:root[data-palette='arknights'] .cs-login-chips span {
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  background: rgba(234, 179, 8, 0.12);
+  border-color: rgba(234, 179, 8, 0.35);
+  color: #facc15;
+}
+
+:root[data-palette='arknights'] .cs-mobile-dock {
+  border-radius: 2px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding-bottom: calc(6px + env(safe-area-inset-bottom));
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--bg-elevated);
+  border: 0;
+  border-top: 2px solid var(--border-strong);
+}
+
+:root[data-palette='arknights'] .cs-mobile-dock button {
+  border-radius: 2px;
+}
+
+:root[data-palette='arknights'] .cs-mobile-dock button.active {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+}
+
+:root[data-palette='arknights'] .cs-more-sheet {
+  border-radius: 2px;
+  border-top: 2px solid var(--accent-strong);
+}
